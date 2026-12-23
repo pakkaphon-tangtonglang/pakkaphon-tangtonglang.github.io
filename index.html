@@ -3,123 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pakkaphon Tangtonglang</title>
-<meta name="description" content="Data science and LLM projects by Pakkaphon Tangtonglang, a fourth-year student at KMITL in Bangkok. Looking for an internship or junior role from January 2027.">
-<meta property="og:title" content="Pakkaphon Tangtonglang">
-<meta property="og:description" content="Condo prices along Bangkok's train lines, a payment forecast that missed New Year, and a finance assistant that speaks Thai.">
+<title>Pakkaphon Tangtonglang | Data Science and AI</title>
+<meta name="description" content="Data science and LLM projects by Pakkaphon Tangtonglang, a fourth-year KMITL student looking for an internship or junior role from January 2027.">
+<meta property="og:title" content="Pakkaphon Tangtonglang | Data Science and AI">
+<meta property="og:description" content="Payment prediction, a Thai finance assistant on LINE, and condo prices along Bangkok's train lines.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pakkaphon-tangtonglang.github.io/">
 <meta property="og:image" content="https://pakkaphon-tangtonglang.github.io/img/p2p-dashboard.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='13' width='32' height='6' fill='%2377bb44'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%23172b36' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:Sarabun;font-weight:600;font-display:swap;src:url(fonts/sarabun-thai-600-normal.woff2) format("woff2");unicode-range:U+0E00-0E7F}
-:root{--ink:#172b36;--soft:#4b606b;--line:#77bb44;--pick:#1b4f9c;--rule:#cfd9de;--track:#d5dfe4}
-*{box-sizing:border-box}
-html{color-scheme:light;scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.6 Overpass,Sarabun,"Segoe UI",sans-serif}
-.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.5rem,5vw,3.9rem)}
-h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
-p{margin:0 0 1.1rem;max-width:62ch}
-a{color:var(--pick);text-underline-offset:.18em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
-.small{font-size:1rem;color:var(--soft)}
-
-/* opening: the map is the condo project's own station data */
-.open{display:grid;gap:2rem;padding-block:clamp(1.75rem,4vw,3.5rem) clamp(3.5rem,8vw,6.5rem)}
-.hello p{margin-top:1.3rem;margin-bottom:0}
-.map svg{display:block;width:100%;height:auto;overflow:visible}
-.map path{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
-.map circle{fill:#fff;stroke-width:2.2}
-.map g.l{transition:opacity .2s}
-.map svg.sel g.l{opacity:.16}
-.map svg.sel g.l.on{opacity:1}
-.map text{font:600 17px Overpass,Sarabun,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
-.condo h2{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:.8rem}
-.lines{list-style:none;margin:0 0 1.2rem;padding:0;max-width:30rem}
-.lines button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.6rem 1fr auto;align-items:center;width:100%;min-height:2.4rem;cursor:pointer;border-bottom:1px solid var(--rule)}
-.lines button:focus-visible{outline:3px solid var(--pick)}
-.lines i{width:1.05rem;height:.4rem;background:var(--c)}
-.lines button:hover i,.lines [aria-pressed=true] i{height:1.05rem}
-.lines [aria-pressed=true]{font-weight:800}
-.lines small{font-size:.9rem;font-weight:400;color:var(--soft)}
-.lines b{font-variant-numeric:tabular-nums;font-weight:inherit}
-
-/* payments */
-.pay{background:#eef3f5;padding-block:clamp(3.5rem,8vw,6.5rem)}
-.pay .top{display:grid;gap:1.5rem 4rem}
-.weeks{margin:2.5rem 0 0}
-.weeks table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.weeks caption{text-align:left;font-weight:800;font-size:1.25rem;line-height:1.35;padding-bottom:1rem}
-.weeks caption span{display:block;font-weight:400;font-size:1rem;color:var(--soft)}
-.weeks th,.weeks td{padding:.2rem 0;font-weight:400;text-align:left;white-space:nowrap;line-height:1.3}
-.weeks thead th{font-size:1rem;color:var(--soft);padding-bottom:.5rem;white-space:normal;vertical-align:bottom}
-.weeks .n{text-align:right;padding-left:1rem}
-.weeks .b{width:100%;padding-left:1rem}
-.bar{display:block;height:1.35rem;background:#b3c3cb;min-width:2px;width:calc(var(--w)*1%)}
-.bar i{display:block;height:100%;background:var(--pick);width:calc(var(--s)*1%)}
-.weeks .miss th,.weeks .miss td{font-weight:800}
-.weeks tbody button{all:unset;cursor:pointer;display:block;width:100%}
-.weeks tbody button:focus-visible{outline:3px solid var(--pick);outline-offset:1px}
-.weeks tbody tr{cursor:pointer}
-.weeks tbody{position:relative}
-.weeks tr.now .bar{outline:2px solid var(--ink);outline-offset:1px}
-.trace{position:absolute;top:0;bottom:0;left:0;width:0;border-left:2px dashed var(--ink);pointer-events:none;opacity:0;transition:transform .25s cubic-bezier(.2,.9,.3,1.15),opacity .15s}
-.trace.show{opacity:.55}
-.read{min-height:3.2em;margin:1rem 0 0;font-weight:600}
-.weeks .holder{position:relative}
-.zoom{all:unset;display:block;cursor:zoom-in;width:100%}
-.zoom:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
-dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;overflow:auto}
-dialog::backdrop{background:rgb(23 43 54/.82)}
-dialog img{display:block;max-width:none;width:max(min(1430px,94vw),900px);height:auto}
-dialog img.tall{width:min(696px,94vw)}
-dialog form{position:sticky;top:0;left:0;width:min(96vw,100%);background:#fff;padding:.5rem 1rem;z-index:1}
-dialog form button{font:600 1rem Overpass,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);padding:.5rem 1rem;min-height:2.75rem;cursor:pointer}
-.after{display:grid;gap:1.5rem 4rem;margin-top:2.5rem}
-figure{margin:0}
-figure img{display:block;width:100%;height:auto}
-figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
-
-/* finance */
-.fin{padding-block:clamp(3.5rem,8vw,6.5rem)}
-.fin .wrap{display:grid;gap:2.5rem 5rem;align-items:start}
-.fin h2{margin-bottom:1.3rem}
-.phone{max-width:25rem}
-.phone img{border-radius:1.1rem}
-.web{margin-top:2rem}
-
-.end{border-top:6px solid var(--line);padding-block:3rem 4rem}
-.end .wrap{display:grid;gap:2rem 5rem}
-.mail{font-size:clamp(1.25rem,3vw,1.9rem);font-weight:800;overflow-wrap:anywhere}
-
-@media(min-width:900px){
- .open{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:4rem;grid-template-rows:auto 1fr}
- .map{grid-column:2;grid-row:1/3;position:sticky;top:2rem;align-self:start}
- .pay .top,.after{grid-template-columns:1fr 1fr}
- .fin .wrap{grid-template-columns:22rem minmax(0,1fr)}
- .end .wrap{grid-template-columns:1fr 1fr}
-}
-@media(max-width:899px){.fin .words{order:-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map g.l,.trace{transition:none}}
-</style>
+<script>
+// Language: the visitor's last choice, else the browser's. Set before the page draws.
+let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
+document.documentElement.lang = saved || (navigator.language.startsWith('th') ? 'th' : 'en');
+</script>
+<link rel="stylesheet" href="lib/basecoat.min.css">
+<link rel="stylesheet" href="site.css">
+<script src="lib/basecoat.min.js" defer></script>
+<script src="lib/tabs.min.js" defer></script>
+<script src="lib/accordion.min.js" defer></script>
+<script src="lib/chart.min.js" defer></script>
+<script src="site.js" defer></script>
 </head>
 <body>
-<main>
-<div class="wrap open">
- <header class="hello">
-  <h1>Pakkaphon Tangtonglang</h1>
-  <p>I study data science at KMITL in Bangkok, now in my fourth year. I like checking with numbers whether a model holds up, so the projects below include the parts that didn't.</p>
-  <p>I'm looking for an internship or junior role in data science or AI engineering from January 2027. <a href="mailto:pakkaphon123za@gmail.com">Email me</a> or look through my <a href="https://github.com/pakkaphon-tangtonglang">GitHub</a>.</p>
- </header>
- <figure class="map">
-<svg viewBox="-12 -14 680 728" role="img" aria-label="Map of Bangkok train lines drawn from station coordinates">
+<header class="bar"><div class="wrap">
+ <a class="name" href="#top">Pakkaphon Tangtonglang</a>
+ <div role="group" aria-label="Language" class="button-group" id="langs">
+  <button type="button" class="btn" data-variant="outline" data-size="sm" data-set="th" lang="th">ไทย</button>
+  <button type="button" class="btn" data-variant="outline" data-size="sm" data-set="en" lang="en">EN</button>
+ </div>
+</div></header>
+<main class="wrap" id="top">
+ <section class="intro">
+  <h1>Data Science, AI Engineering</h1>
+  <p><span lang="th">นักศึกษาปี 4 สาขา Data Science and Business Analytics ที่ KMITL กำลังหาที่ฝึกงานหรือตำแหน่ง Junior ในกรุงเทพฯ เริ่มได้ตั้งแต่มกราคม 2027</span><span lang="en">Fourth-year Data Science and Business Analytics student at KMITL. Looking for an internship or junior role in Bangkok, starting January 2027.</span></p>
+  <div class="go"><a class="btn" href="mailto:pakkaphon123za@gmail.com"><span lang="th">ส่งอีเมล</span><span lang="en">Email me</span></a><a class="btn" href="https://github.com/pakkaphon-tangtonglang" data-variant="outline"><span lang="th">GitHub</span><span lang="en">GitHub</span></a></div>
+ </section>
+ <article class="card" id="payments"><header><h2><span lang="th">ทำนายว่ารายการไหนจะได้จ่ายเงินสัปดาห์นี้</span><span lang="en">Predicting which orders get paid this week</span></h2><p><span lang="th">วิเคราะห์ข้อมูลการสั่งซื้อและจ่ายเงินของบริษัท 1.6 ล้าน event</span><span lang="en">Analysis of a company's purchasing and payment records, 1.6 million events</span></p></header><div class="two"><div><dl class="stats"><div><dt><span lang="th">AUC ของโมเดล (วิธีพื้นฐานได้ 0.81)</span><span lang="en">Model AUC (a simple lookup gets 0.81)</span></dt><dd>0.93</dd></div><div><dt><span lang="th">วัน คือเวลาจ่ายเงินค่ากลางของกลุ่มหลัก</span><span lang="en">days to first payment, median of the main category</span></dt><dd>85</dd></div><div><dt><span lang="th">vendor ถือรายการที่ช้าราวครึ่งหนึ่ง (ก.ค.–ต.ค. 2018)</span><span lang="en">vendors hold about half of the slow items (Jul–Oct 2018)</span></dt><dd>5</dd></div></dl><section class="accordion"><details open><summary><h4><span lang="th">จุดที่โมเดลพลาด</span><span lang="en">Where the model failed</span></h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><section><p><span lang="th">ช่วงปีใหม่รอบจ่ายเงินเลื่อน สัปดาห์ 2 ม.ค. จ่ายจริง 9,769 รายการ แต่โมเดลเลือกไว้แค่ 65 ถ้าทำต่อจะใส่ปฏิทินรอบจ่ายของบริษัทเข้าไป</span><span lang="en">The payment run moved over New Year. In the week of 2 January, 9,769 items were paid and the model had listed 65. Next I would add the company's payment calendar.</span></p></section></details><details><summary><h4><span lang="th">วิธีง่ายที่ชนะโมเดล</span><span lang="en">The simple method that won</span></h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><section><p><span lang="th">การดูว่า vendor เคยได้รับเงินเร็วแค่ไหน เรียงลำดับได้ดีกว่า survival model (concordance 0.90 ต่อ 0.81) API จึงตอบด้วยวิธีนี้ก่อน</span><span lang="en">Looking up how fast a vendor was paid before ranked orders better than the survival models (concordance 0.90 against 0.81), so the API gives that answer first.</span></p></section></details></section></div><div class="visual"><div class="tabs" id="pay"><nav role="tablist" aria-orientation="horizontal"><button type="button" role="tab" id="pay-t0" aria-controls="pay-p0" aria-selected="true" tabindex="0"><span lang="th">ผลทดสอบ 13 สัปดาห์</span><span lang="en">13 test weeks</span></button><button type="button" role="tab" id="pay-t1" aria-controls="pay-p1" aria-selected="false" tabindex="-1"><span lang="th">Dashboard</span><span lang="en">Dashboard</span></button></nav><div role="tabpanel" id="pay-p0" aria-labelledby="pay-t0" tabindex="0"><div class="chart"><canvas id="weeks" role="img" aria-label="Items paid each week and how many the model listed. It caught almost none in the week of 2 January."></canvas></div><p class="cap"><span lang="th">สีน้ำเงินคือรายการที่โมเดลเลือกถูก แตะแท่งเพื่อดูตัวเลข</span><span lang="en">Blue is what the model caught. Tap a bar for the numbers.</span></p></div><div role="tabpanel" id="pay-p1" aria-labelledby="pay-t1" tabindex="0" hidden><figure><button class="zoom" type="button" aria-label="Enlarge image"><img src="img/p2p-dashboard.webp" width="1430" height="800" loading="lazy" alt="Power BI dashboard with days from invoice to payment by spend area"></button><figcaption><span lang="th">หน้าแรกของ Power BI dashboard กดเพื่อขยาย</span><span lang="en">First page of the Power BI dashboard. Tap to enlarge.</span></figcaption></figure></div></div></div></div><footer><div class="tags"><span class="badge" data-variant="secondary">SQL (DuckDB)</span><span class="badge" data-variant="secondary">Python</span><span class="badge" data-variant="secondary">Survival models</span><span class="badge" data-variant="secondary">Power BI</span><span class="badge" data-variant="secondary">FastAPI</span><span class="badge" data-variant="secondary">Azure</span></div><div class="go"><a class="btn" href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics"><span lang="th">ดูโค้ด</span><span lang="en">View code</span></a><a class="btn" href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs" data-variant="outline"><span lang="th">ลอง API</span><span lang="en">Try the API</span></a></div></footer></article>
+ <article class="card" id="finance"><header><h2><span lang="th">ผู้ช่วยการเงินภาษาไทยบน LINE</span><span lang="en">A Thai finance assistant on LINE</span></h2><p><span lang="th">โครงงานจบ: ระบบ LLM หลาย agent ตอบเรื่องภาษี รายจ่าย และการลงทุน</span><span lang="en">Senior project: LLM agents that answer questions about tax, spending and investments</span></p></header><div class="two"><div><dl class="stats"><div><dt><span lang="th">ส่งคำถามไปถูก agent (411 จาก 430 ครั้ง)</span><span lang="en">of questions sent to the right agent (411 of 430)</span></dt><dd>95.6%</dd></div><div><dt><span lang="th">ข้อทดสอบภาษีปี 2569 ที่คำนวณถูก</span><span lang="en">tax test cases correct under the 2026 rules</span></dt><dd>26/26</dd></div><div><dt><span lang="th">เอกสารการเงินไทยที่ใช้ค้นก่อนตอบ (RAG)</span><span lang="en">Thai finance documents searched before answering (RAG)</span></dt><dd>24</dd></div></dl><section class="accordion"><details open><summary><h4><span lang="th">หลาย agent ดีกว่า agent เดียวไหม</span><span lang="en">Are many agents better than one?</span></h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><section><p><span lang="th">ใช้ token ขาเข้าน้อยกว่า 3.1 เท่า แต่ทำงานสำเร็จ 92.2% ส่วน agent เดียวที่มีทุกเครื่องมือได้ 98.9% จึงประหยัดกว่าแต่แม่นน้อยกว่า</span><span lang="en">They used 3.1 times fewer input tokens but completed 92.2% of tasks. One agent with every tool completed 98.9%. Cheaper, but less reliable.</span></p></section></details><details><summary><h4><span lang="th">ทำไมไม่ให้ LLM คิดเลขเอง</span><span lang="en">Why the LLM does no arithmetic</span></h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><section><p><span lang="th">LLM เรียกเครื่องคำนวณภาษีแทน เพราะตอนทดสอบแบบไม่มีเครื่องคำนวณ มันยังใช้เพดานประกันสังคมอันเก่า</span><span lang="en">It calls a tax calculator instead. Tested without one, the model still used the old social security cap.</span></p></section></details></section></div><div class="visual"><div class="tabs" id="fin"><nav role="tablist" aria-orientation="horizontal"><button type="button" role="tab" id="fin-t0" aria-controls="fin-p0" aria-selected="true" tabindex="0"><span lang="th">LINE</span><span lang="en">LINE</span></button><button type="button" role="tab" id="fin-t1" aria-controls="fin-p1" aria-selected="false" tabindex="-1"><span lang="th">เว็บ</span><span lang="en">Web</span></button></nav><div role="tabpanel" id="fin-p0" aria-labelledby="fin-t0" tabindex="0"><div class="phone"><figure><button class="zoom" type="button" aria-label="Enlarge image"><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai asking about Apple shares"></button><figcaption><span lang="th">บอทตอบรับก่อน แล้วส่งคำตอบตามมา</span><span lang="en">The bot replies at once, then sends the answer.</span></figcaption></figure></div></div><div role="tabpanel" id="fin-p1" aria-labelledby="fin-t1" tabindex="0" hidden><figure><button class="zoom" type="button" aria-label="Enlarge image"><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai with an income tax table"></button><figcaption><span lang="th">คำนวณภาษีจากเงินเดือน 50,000 บาท กดเพื่อขยาย</span><span lang="en">Income tax on a 50,000 baht salary. Tap to enlarge.</span></figcaption></figure></div></div></div></div><footer><div class="tags"><span class="badge" data-variant="secondary">LangGraph</span><span class="badge" data-variant="secondary">Gemini</span><span class="badge" data-variant="secondary">RAG (ChromaDB)</span><span class="badge" data-variant="secondary">FastAPI</span><span class="badge" data-variant="secondary">PostgreSQL</span></div><div class="go"><a class="btn" href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance"><span lang="th">ดูโค้ดและผลประเมิน</span><span lang="en">View code and evaluation</span></a></div></footer></article>
+ <article class="card" id="condos"><header><h2><span lang="th">ยิ่งไกลรถไฟฟ้า คอนโดยิ่งถูกแค่ไหน</span><span lang="en">How much cheaper is a condo further from the train?</span></h2><p><span lang="th">เก็บประกาศขายคอนโดในกรุงเทพฯ แล้วสร้างโมเดลราคาแยกตามสาย</span><span lang="en">Bangkok condo listings, with a price model for each train line</span></p></header><div class="two"><div><dl class="stats"><div><dt><span lang="th">ประกาศที่ใช้วิเคราะห์</span><span lang="en">listings analysed</span></dt><dd>9,599</dd></div><div><dt><span lang="th">ต่อ 1 กม. บนสายสุขุมวิท ลดเร็วที่สุด</span><span lang="en">per km on BTS Sukhumvit, the steepest drop</span></dt><dd>−26.2%</dd></div><div><dt><span lang="th">ประกาศที่ราคาต่ำกว่าที่โมเดลคาดมาก</span><span lang="en">listings priced well below what the model expects</span></dt><dd>663</dd></div></dl><p class="cap" id="rate" aria-live="polite"><span lang="th">เลือกสายเพื่อดูว่าราคาต่อตร.ม. ลดลงเท่าไรต่อ 1 กม.</span><span lang="en">Pick a line to see how much the price per sqm falls per km.</span></p><div class="chips" id="lines"><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="bts-sukhumvit-line" data-name="BTS Sukhumvit" data-drop="26.2" data-few="" style="--c:#77BB44"><i></i>BTS Sukhumvit</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="bts-gold-line" data-name="BTS Gold" data-drop="23.4" data-few="" style="--c:#F2A900"><i></i>BTS Gold</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="mrt-blue-line" data-name="MRT Blue" data-drop="19.5" data-few="" style="--c:#1B4F9C"><i></i>MRT Blue</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="airport-rail-link" data-name="Airport Rail Link" data-drop="17.5" data-few="" style="--c:#A0282C"><i></i>Airport Rail Link</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="srt-dark-red-line" data-name="SRT Dark Red" data-drop="15.2" data-few="39" style="--c:#8B1A1A"><i></i>SRT Dark Red</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="mrt-purple-line" data-name="MRT Purple" data-drop="15.0" data-few="100" style="--c:#9B26B6"><i></i>MRT Purple</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="bts-silom-line" data-name="BTS Silom" data-drop="14.5" data-few="" style="--c:#007A33"><i></i>BTS Silom</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="mrt-yellow-line" data-name="MRT Yellow" data-drop="12.4" data-few="" style="--c:#FFC20E"><i></i>MRT Yellow</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="mrt-pink-line" data-name="MRT Pink" data-drop="11.7" data-few="124" style="--c:#EC008C"><i></i>MRT Pink</button><button type="button" class="btn" data-variant="outline" data-size="sm" aria-pressed="false" data-l="srt-light-red-line" data-name="SRT Light Red" data-drop="10.1" data-few="22" style="--c:#D32F2F"><i></i>SRT Light Red</button></div><section class="accordion"><details open><summary><h4><span lang="th">ข้อจำกัด</span><span lang="en">Limits</span></h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><section><p><span lang="th">ระยะทางเป็นเส้นตรง ไม่ใช่ทางเดินจริง และบางสายมีประกาศน้อย เช่น สายสีแดงอ่อนมีแค่ 22 รายการ</span><span lang="en">Distances are straight lines, not walking routes, and some lines have few listings. SRT Light Red has only 22.</span></p></section></details></section></div><div class="visual"><div class="map"><svg viewBox="-12 -14 680 728" role="img" aria-label="Map of Bangkok train lines drawn from station coordinates">
 <g class="l" data-l="srt-light-red-line" stroke="#D32F2F"><path d="M235.1 211.6L249.6 246.8M129.1 269.0L59.5 274.7M235.1 211.6L129.1 269.0"/><circle cx="235.1" cy="211.6" r="3"/><circle cx="249.6" cy="246.8" r="3"/><circle cx="129.1" cy="269.0" r="3"/><circle cx="59.5" cy="274.7" r="3"/></g>
 <g class="l" data-l="mrt-pink-line" stroke="#EC008C"><path d="M253.8 42.1L256.4 26.9M205.0 139.5L209.7 133.8L201.7 111.8L191.0 82.8L184.5 64.9L181.3 50.3L200.3 49.7L225.8 54.2L245.9 60.9L261.6 67.1L283.4 75.0L296.8 79.9L312.4 86.0L325.4 92.8L337.7 100.7L352.3 111.4L362.6 117.9L390.9 133.6L406.4 142.2L417.8 148.5L437.7 159.6L451.4 167.2L467.3 176.1L483.7 189.3L501.7 207.2L517.4 222.4L549.6 229.7L567.7 229.8L592.3 230.1L605.1 238.0M253.8 42.1L245.9 60.9"/><circle cx="253.8" cy="42.1" r="3"/><circle cx="256.4" cy="26.9" r="3"/><circle cx="205.0" cy="139.5" r="3"/><circle cx="209.7" cy="133.8" r="3"/><circle cx="201.7" cy="111.8" r="3"/><circle cx="191.0" cy="82.8" r="3"/><circle cx="184.5" cy="64.9" r="3"/><circle cx="181.3" cy="50.3" r="3"/><circle cx="200.3" cy="49.7" r="3"/><circle cx="225.8" cy="54.2" r="3"/><circle cx="245.9" cy="60.9" r="3"/><circle cx="261.6" cy="67.1" r="3"/><circle cx="283.4" cy="75.0" r="3"/><circle cx="296.8" cy="79.9" r="3"/><circle cx="312.4" cy="86.0" r="3"/><circle cx="325.4" cy="92.8" r="3"/><circle cx="337.7" cy="100.7" r="3"/><circle cx="352.3" cy="111.4" r="3"/><circle cx="362.6" cy="117.9" r="3"/><circle cx="390.9" cy="133.6" r="3"/><circle cx="406.4" cy="142.2" r="3"/><circle cx="417.8" cy="148.5" r="3"/><circle cx="437.7" cy="159.6" r="3"/><circle cx="451.4" cy="167.2" r="3"/><circle cx="467.3" cy="176.1" r="3"/><circle cx="483.7" cy="189.3" r="3"/><circle cx="501.7" cy="207.2" r="3"/><circle cx="517.4" cy="222.4" r="3"/><circle cx="549.6" cy="229.7" r="3"/><circle cx="567.7" cy="229.8" r="3"/><circle cx="592.3" cy="230.1" r="3"/><circle cx="605.1" cy="238.0" r="3"/></g>
 <g class="l" data-l="mrt-yellow-line" stroke="#FFC20E"><path d="M310.7 240.7L328.3 253.8L347.4 264.8L371.9 278.9L383.1 285.3L401.0 295.6L413.3 302.7L431.8 313.4L442.7 327.3L441.3 349.2L434.4 376.7L435.7 397.4L440.1 424.7L444.4 443.9L445.5 463.6L443.8 490.9L441.8 508.1L436.3 532.5L425.3 554.6L413.9 574.4L400.0 580.7L376.2 567.5L351.4 551.6"/><circle cx="310.7" cy="240.7" r="3"/><circle cx="328.3" cy="253.8" r="3"/><circle cx="347.4" cy="264.8" r="3"/><circle cx="371.9" cy="278.9" r="3"/><circle cx="383.1" cy="285.3" r="3"/><circle cx="401.0" cy="295.6" r="3"/><circle cx="413.3" cy="302.7" r="3"/><circle cx="431.8" cy="313.4" r="3"/><circle cx="442.7" cy="327.3" r="3"/><circle cx="441.3" cy="349.2" r="3"/><circle cx="434.4" cy="376.7" r="3"/><circle cx="435.7" cy="397.4" r="3"/><circle cx="440.1" cy="424.7" r="3"/><circle cx="444.4" cy="443.9" r="3"/><circle cx="445.5" cy="463.6" r="3"/><circle cx="443.8" cy="490.9" r="3"/><circle cx="441.8" cy="508.1" r="3"/><circle cx="436.3" cy="532.5" r="3"/><circle cx="425.3" cy="554.6" r="3"/><circle cx="413.9" cy="574.4" r="3"/><circle cx="400.0" cy="580.7" r="3"/><circle cx="376.2" cy="567.5" r="3"/><circle cx="351.4" cy="551.6" r="3"/></g>
@@ -136,136 +57,16 @@ figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
 <text x="30" y="450" text-anchor="start">เพชรเกษม 48 Phetkasem 48</text>
 <text x="640" y="482" text-anchor="end">สุวรรณภูมิ Suvarnabhumi</text>
 <text x="456" y="6" text-anchor="start">คูคต Khu Khot</text>
-</svg>
- </figure>
- <section class="condo" id="condos">
-  <h2>One kilometre further from the train, how much cheaper is the condo?</h2>
-  <ul class="lines" id="lines">
-   <li><button type="button" data-l="bts-sukhumvit-line" aria-pressed="false" style="--c:#77BB44"><i></i><span>BTS Sukhumvit</span><b>−26.2%</b></button></li>
-   <li><button type="button" data-l="bts-gold-line" aria-pressed="false" style="--c:#F2A900"><i></i><span>BTS Gold</span><b>−23.4%</b></button></li>
-   <li><button type="button" data-l="mrt-blue-line" aria-pressed="false" style="--c:#1B4F9C"><i></i><span>MRT Blue</span><b>−19.5%</b></button></li>
-   <li><button type="button" data-l="airport-rail-link" aria-pressed="false" style="--c:#A0282C"><i></i><span>Airport Rail Link</span><b>−17.5%</b></button></li>
-   <li><button type="button" data-l="srt-dark-red-line" aria-pressed="false" style="--c:#8B1A1A"><i></i><span>SRT Dark Red <small>only 39 listings</small></span><b>−15.2%</b></button></li>
-   <li><button type="button" data-l="mrt-purple-line" aria-pressed="false" style="--c:#9B26B6"><i></i><span>MRT Purple <small>only 100 listings</small></span><b>−15.0%</b></button></li>
-   <li><button type="button" data-l="bts-silom-line" aria-pressed="false" style="--c:#007A33"><i></i><span>BTS Silom</span><b>−14.5%</b></button></li>
-   <li><button type="button" data-l="mrt-yellow-line" aria-pressed="false" style="--c:#FFC20E"><i></i><span>MRT Yellow</span><b>−12.4%</b></button></li>
-   <li><button type="button" data-l="mrt-pink-line" aria-pressed="false" style="--c:#EC008C"><i></i><span>MRT Pink <small>only 124 listings</small></span><b>−11.7%</b></button></li>
-   <li><button type="button" data-l="srt-light-red-line" aria-pressed="false" style="--c:#D32F2F"><i></i><span>SRT Light Red <small>only 22 listings</small></span><b>−10.1%</b></button></li>
-  </ul>
-  <p class="small">Change in price per square metre for each kilometre from the station. Pick a line to find it on the map.</p>
-  <p>I collected 9,599 condo listings, matched each one to its nearest station and let every line have its own rate. The model also flags 663 listings priced well below what it expects. Distances are straight lines, so a condo across the river can look closer than it is.</p>
-  <p><a href="https://pakkaphon-tangtonglang.github.io/bangkok-undervalue-condo/">Browse the listings on a map</a> or <a href="https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo">read the code</a>.</p>
+</svg></div></div></div><footer><div class="tags"><span class="badge" data-variant="secondary">Python</span><span class="badge" data-variant="secondary">Mixed-effects regression</span><span class="badge" data-variant="secondary">Web scraping</span><span class="badge" data-variant="secondary">Folium</span></div><div class="go"><a class="btn" href="https://pakkaphon-tangtonglang.github.io/bangkok-undervalue-condo/"><span lang="th">เปิดแผนที่ประกาศ</span><span lang="en">Open the listings map</span></a><a class="btn" href="https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo" data-variant="outline"><span lang="th">ดูโค้ด</span><span lang="en">View code</span></a></div></footer></article>
+ <section class="skills">
+  <h2><span lang="th">ทักษะ</span><span lang="en">Skills</span></h2>
+  <div class="grid4"><div><h3><span lang="th">โมเดล</span><span lang="en">Models</span></h3><div class="tags"><span class="badge" data-variant="secondary">scikit-learn</span><span class="badge" data-variant="secondary">XGBoost</span><span class="badge" data-variant="secondary">statsmodels</span><span class="badge" data-variant="secondary">Survival analysis</span></div></div><div><h3><span lang="th">LLM</span><span lang="en">LLM</span></h3><div class="tags"><span class="badge" data-variant="secondary">LangGraph</span><span class="badge" data-variant="secondary">RAG</span><span class="badge" data-variant="secondary">Tool calling</span><span class="badge" data-variant="secondary">Evaluation</span></div></div><div><h3><span lang="th">ข้อมูลและ dashboard</span><span lang="en">Data and dashboards</span></h3><div class="tags"><span class="badge" data-variant="secondary">Python</span><span class="badge" data-variant="secondary">SQL</span><span class="badge" data-variant="secondary">Power BI</span><span class="badge" data-variant="secondary">Excel</span></div></div><div><h3><span lang="th">นำขึ้นใช้งาน</span><span lang="en">Deployment</span></h3><div class="tags"><span class="badge" data-variant="secondary">FastAPI</span><span class="badge" data-variant="secondary">Docker</span><span class="badge" data-variant="secondary">Azure</span><span class="badge" data-variant="secondary">GitHub Actions</span></div></div></div>
  </section>
-</div>
-
-<section class="pay" id="payments"><div class="wrap">
- <div class="top">
-  <h2>My payment forecast missed New Year</h2>
-  <div>
-   <p>A company pays its suppliers in weekly runs. Every Wednesday, my model lists which open order items will be paid in the next seven days. I tested it on 13 weeks it had never seen.</p>
-   <p>It ranks items well: AUC 0.93, against 0.81 for a simple lookup of each item's status. The weekly lists are less steady than that number suggests.</p>
-  </div>
- </div>
- <div class="weeks"><div class="holder"><table>
-  <caption>On 2 January, 9,769 items were paid and the model had listed 65<span>Bar length is the number of items paid that week. Blue is the share my list caught.</span></caption>
-  <thead><tr><th scope="col">Week of</th><th scope="col" class="b"></th><th scope="col" class="n">Paid</th><th scope="col" class="n">Caught</th></tr></thead>
-  <tbody>
-   <tr data-listed="326" data-hit="58% of them were paid"><th scope="row"><button type="button">17 Oct</button></th><td class="b"><span class="bar" style="--w:10.4"><i style="--s:18.5"></i></span></td><td class="n">1,018</td><td class="n">18%</td></tr>
-   <tr data-listed="9,156" data-hit="63% of them were paid"><th scope="row"><button type="button">24 Oct</button></th><td class="b"><span class="bar" style="--w:83.5"><i style="--s:70.8"></i></span></td><td class="n">8,157</td><td class="n">71%</td></tr>
-   <tr data-listed="3,311" data-hit="34% of them were paid"><th scope="row"><button type="button">31 Oct</button></th><td class="b"><span class="bar" style="--w:16.6"><i style="--s:68.7"></i></span></td><td class="n">1,620</td><td class="n">69%</td></tr>
-   <tr data-listed="4,990" data-hit="72% of them were paid"><th scope="row"><button type="button">7 Nov</button></th><td class="b"><span class="bar" style="--w:60.7"><i style="--s:60.7"></i></span></td><td class="n">5,926</td><td class="n">61%</td></tr>
-   <tr data-listed="300" data-hit="59% of them were paid"><th scope="row"><button type="button">14 Nov</button></th><td class="b"><span class="bar" style="--w:10.0"><i style="--s:18.2"></i></span></td><td class="n">978</td><td class="n">18%</td></tr>
-   <tr data-listed="339" data-hit="32% of them were paid"><th scope="row"><button type="button">21 Nov</button></th><td class="b"><span class="bar" style="--w:9.1"><i style="--s:12.4"></i></span></td><td class="n">890</td><td class="n">12%</td></tr>
-   <tr data-listed="9,101" data-hit="60% of them were paid"><th scope="row"><button type="button">28 Nov</button></th><td class="b"><span class="bar" style="--w:85.1"><i style="--s:66.0"></i></span></td><td class="n">8,312</td><td class="n">66%</td></tr>
-   <tr data-listed="4,831" data-hit="71% of them were paid"><th scope="row"><button type="button">5 Dec</button></th><td class="b"><span class="bar" style="--w:73.5"><i style="--s:47.8"></i></span></td><td class="n">7,181</td><td class="n">48%</td></tr>
-   <tr data-listed="76" data-hit="54% of them were paid"><th scope="row"><button type="button">12 Dec</button></th><td class="b"><span class="bar" style="--w:12.7"><i style="--s:3.3"></i></span></td><td class="n">1,241</td><td class="n">3%</td></tr>
-   <tr data-listed="135" data-hit="none of them were paid"><th scope="row"><button type="button">19 Dec</button></th><td class="b"><span class="bar" style="--w:1.1"><i style="--s:0.0"></i></span></td><td class="n">106</td><td class="n">0%</td></tr>
-   <tr data-listed="8,785" data-hit="under 1% of them were paid"><th scope="row"><button type="button">26 Dec</button></th><td class="b"><span class="bar" style="--w:0.5"><i style="--s:62.7"></i></span></td><td class="n">51</td><td class="n">63%</td></tr>
-   <tr class="miss" data-listed="65" data-hit="2% of them were paid"><th scope="row"><button type="button">2 Jan</button></th><td class="b"><span class="bar" style="--w:100.0"><i style="--s:0.0"></i></span></td><td class="n">9,769</td><td class="n">0%</td></tr>
-   <tr data-listed="5,661" data-hit="59% of them were paid"><th scope="row"><button type="button">9 Jan</button></th><td class="b"><span class="bar" style="--w:64.3"><i style="--s:53.1"></i></span></td><td class="n">6,284</td><td class="n">53%</td></tr>
-  </tbody>
- </table><span class="trace" id="trace"></span></div>
- <p class="read" id="read" aria-live="polite">Pick a week to see how long my list was and how much of it was right.</p></div>
- <div class="after">
-  <div>
-   <p>The holiday moved the payment run and the model had no way to know. The week before, it listed 8,785 items and 51 were paid. The company's own payment calendar would be the first thing I'd add.</p>
-   <p>Predicting the exact number of days went worse. Looking up how fast a supplier was paid before ranked new orders better than my survival models did (concordance 0.90 against 0.81), so the API gives the supplier's history first.</p>
-   <p>The data is a public log of 1.6 million events. I built the tables in DuckDB SQL, the dashboard in Power BI and the API with FastAPI on Azure.</p>
-   <p><a href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics">Read the code and reports</a> or <a href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs">try the API</a>, which can take a while to wake up.</p>
-  </div>
-  <figure><button class="zoom" type="button" title="Enlarge"><img src="img/p2p-dashboard.webp" width="1430" height="800" loading="lazy" alt="Power BI dashboard: days from invoice to payment by spend area, with Packaging slowest at 69 days, and slow items by month"></button><figcaption>The dashboard's first page. Packaging invoices wait longest, at a median of 69 days.</figcaption></figure>
- </div>
-</div></section>
-
-<section class="fin" id="finance"><div class="wrap">
- <figure class="phone"><button class="zoom" type="button" title="Enlarge"><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai. Asked how Apple is doing, the bot says to wait 10 to 15 seconds, then sends the share price and a news summary"></button><figcaption>"How's Apple doing?" The bot replies at once that it's working on it, because LINE won't wait for a slow answer.</figcaption></figure>
- <div class="words">
-  <h2>Six agents used fewer tokens than one, and finished less</h2>
-  <p>My senior project is a personal finance assistant you can talk to in Thai, on the web or in LINE. A router reads each message and passes it to six specialist agents for things like tax, spending and investments. It picked correctly on 411 of 430 test calls.</p>
-  <p>I also built the obvious alternative, one agent holding every tool. It completed 98.9% of the test tasks and mine completed 92.2%. Mine used 3.1 times fewer input tokens. Which one is better depends on what a failed task costs you.</p>
-  <p>Tax was the clearer win. The language model never does the arithmetic: it calls a calculator I wrote for the 2026 rules, which got all 26 test cases right. Without the calculator, the model still used the old social security cap.</p>
-  <p>For general questions it searches 24 Thai finance documents first and answers from what it finds (RAG, with ChromaDB). It runs on LangGraph and Gemini. <a href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance">Read the code and the evaluation report</a>.</p>
-  <figure class="web"><button class="zoom" type="button" title="Enlarge"><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai with a table that works out income tax on a salary of 50,000 baht a month"></button><figcaption>Income tax on a 50,000 baht salary with one child, worked out line by line.</figcaption></figure>
- </div>
-</div></section>
 </main>
-
-<footer class="end"><div class="wrap">
- <div>
-  <p>Hiring for January 2027 or later? I'll send a resume.</p>
-  <a class="mail" href="mailto:pakkaphon123za@gmail.com">pakkaphon123za@gmail.com</a>
- </div>
- <div>
-  <p>I mostly work in Python and SQL, with scikit-learn, XGBoost and statsmodels for models, LangGraph for agents, Power BI for dashboards, and FastAPI, Docker and Azure to put things online. I speak Thai and English (B2).</p>
-  <p class="small">Station positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Set in Overpass and Sarabun.</p>
- </div>
+<footer class="foot"><div class="wrap">
+ <p><span lang="th">สนใจร่วมงาน ติดต่อทางอีเมลได้เลย ยินดีส่ง Resume ให้</span><span lang="en">Hiring? Email me and I'll send my resume.</span><br><a href="mailto:pakkaphon123za@gmail.com">pakkaphon123za@gmail.com</a></p>
+ <p class="cap"><span lang="th">พิกัดสถานี</span><span lang="en">Station data</span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
 </div></footer>
-
-<dialog id="big" aria-label="Enlarged screenshot"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
-
-<script>
-const map = document.querySelector('.map svg');
-const buttons = [...document.querySelectorAll('#lines button')];
-function pick(id) {
-  map.classList.toggle('sel', Boolean(id));
-  map.querySelectorAll('g.l').forEach(g => g.classList.toggle('on', g.dataset.l === id));
-  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === id)));
-}
-buttons.forEach(b => b.addEventListener('click', () =>
-  pick(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.l)));
-
-// Weekly chart: a guide line at the chosen bar's end, to compare it with the other weeks.
-const trace = document.getElementById('trace');
-const read = document.getElementById('read');
-const rows = [...document.querySelectorAll('.weeks tbody tr')];
-function show(row) {
-  rows.forEach(r => r.classList.toggle('now', r === row));
-  const box = trace.parentElement.getBoundingClientRect();
-  const x = row.querySelector('.bar').getBoundingClientRect().right - box.left;
-  const top = rows[0].getBoundingClientRect().top - box.top;
-  trace.style.top = `${top}px`;
-  trace.style.transform = `translateX(${x}px)`;
-  trace.classList.add('show');
-  read.textContent = `Week of ${row.querySelector('th').textContent}: I listed ${row.dataset.listed} items and ${row.dataset.hit}.`;
-}
-rows.forEach(row => {
-  row.addEventListener('pointerenter', () => show(row));
-  row.addEventListener('click', () => show(row));
-  row.querySelector('button').addEventListener('focus', () => show(row));
-});
-addEventListener('resize', () => { const now = rows.find(r => r.classList.contains('now')); if (now) show(now); });
-
-// Screenshots open larger: their text is too small to read on a phone.
-const big = document.getElementById('big');
-document.querySelectorAll('.zoom').forEach(button => button.addEventListener('click', () => {
-  const from = button.querySelector('img');
-  const img = big.querySelector('img');
-  img.src = from.src;
-  img.alt = from.alt;
-  img.className = from.width < from.height ? 'tall' : '';
-  big.showModal();
-}));
-big.addEventListener('click', event => { if (event.target === big) big.close(); });
-</script>
+<dialog id="big" aria-label="Enlarged image"><form method="dialog"><button class="btn" data-variant="outline"><span lang="th">ปิด</span><span lang="en">Close</span></button></form><img alt=""></dialog>
 </body>
 </html>

@@ -1,15 +1,11 @@
-# Portfolio
+# Portfolio site
 
-The source of my one-page portfolio: **https://pakkaphon-tangtonglang.github.io**
+Source of https://pakkaphon-tangtonglang.github.io, in Thai and English.
 
-It covers three projects:
-
-- [Purchase-to-pay payment analytics](https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics): which invoices get paid this week
-- [Agentic AI for personal finance](https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance): a Thai finance assistant built on LLM agents
-- [Bangkok transit property analysis](https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo): how condo prices fall with distance from the train
-
-The map at the top is drawn from the condo project's station data (© OpenStreetMap contributors), and the weekly chart from the payment project's test results. Fonts: Overpass and Sarabun, both under the SIL Open Font License (see `fonts/`).
-
-The chart's guide line and readout follow the idea of [Hover Trace Bar Chart](https://21st.dev/@LegionWebDev/components/hover-trace-bar-chart) (Evil Charts), rewritten without React.
+- [Purchase-to-pay analytics](https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics): which order items get paid each week
+- [Thai finance assistant](https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance): LLM agents on the web and LINE
+- [Bangkok condo prices](https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo): how prices fall with distance from the train
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it locally.
+
+Built with [Basecoat](https://basecoatui.com) 1.5.1 for the components and [Chart.js](https://www.chartjs.org) 4.6.3 for the chart (both MIT), and the IBM Plex Sans Thai Looped font (SIL OFL). Copies and licences are in `lib/` and `fonts/`. Station data © OpenStreetMap contributors.
