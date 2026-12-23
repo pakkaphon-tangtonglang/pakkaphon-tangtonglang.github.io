@@ -78,8 +78,8 @@ figcaption{font-size:.9rem;color:var(--muted-foreground);margin-top:.6rem}
 .has3d #scene,.has3d #labels{display:block}
 .label{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;font-size:.85rem;font-weight:600;line-height:1.35;text-align:center}
 .agent,.hub{font-size:1rem}
-.miss{font-size:1.05rem;font-weight:700;margin-top:-1.4rem;padding-right:2.6rem;text-align:right}
-.miss::after{content:"";position:absolute;right:.3rem;top:50%;width:1.9rem;border-top:2px solid currentColor}
+.miss{font-size:.8rem;font-weight:400;margin-top:-1rem;padding-right:2.6rem;text-align:right}
+.miss::after{content:"";position:absolute;right:.3rem;top:50%;width:1.9rem;border-top:1px solid currentColor}
 .tiles{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
 .tile{font-weight:700;color:inherit;text-decoration:none;padding:.5rem 1rem;background:#fff;border-radius:.6rem}
 .project{padding-block:3rem 1.5rem}
@@ -135,7 +135,7 @@ html[lang=en] .project h2{line-height:1.1}
  .project .stats dt{font-size:.88rem;line-height:1.45}
  .week:nth-child(even){display:none}
  .label{font-size:.72rem}.agent,.hub{font-size:.85rem}
- .miss{font-size:.74rem;margin-top:-1rem;padding-right:1.3rem}
+ .miss{font-size:.68rem;margin-top:-1rem;padding-right:1.3rem}
  .miss::after{width:.9rem;right:.2rem}
  .has3d #condos .chips{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;margin-inline:-1rem;padding:.2rem 1rem}
  .has3d #condos .facts{display:flex;flex-direction:column-reverse}
