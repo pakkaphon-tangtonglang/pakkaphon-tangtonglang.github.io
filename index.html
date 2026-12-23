@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pakkaphon Tangtonglang, data science and AI engineering</title>
+<meta name="description" content="Data science and LLM projects by Pakkaphon Tangtonglang, a fourth-year student at KMITL in Bangkok. Available from January 2027.">
+<meta property="og:title" content="Pakkaphon Tangtonglang, data science and AI engineering">
+<meta property="og:description" content="Three projects: payment prediction, a Thai finance assistant built on LLM agents, and condo prices along the BTS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pakkaphon-tangtonglang.github.io/">
+<meta property="og:image" content="https://pakkaphon-tangtonglang.github.io/img/p2p-dashboard.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='13' width='32' height='6' fill='%235c9a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%23123a4d' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#123a4d;--text:#24434f;--sky:#e6f0f5;--line:#5c9a2b;--tower:#b9cfda;--link:#0f5f86;--rule:#c5d6de}
+*{box-sizing:border-box}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font:400 1.0625rem/1.6 Overpass,"Segoe UI",sans-serif}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{color:var(--ink);font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6.4vw,4.5rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.015em}
+h3{font-size:1.125rem}
+p{margin:0;max-width:66ch}
+a{color:var(--link);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--line);outline-offset:4px}
+
+.hero{background:var(--sky);padding-top:clamp(2rem,5vw,4rem)}
+.hero-copy{display:grid;gap:1.25rem;padding-bottom:2.5rem}
+.lede{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink);max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font-weight:600;padding:0;margin:0;list-style:none}
+
+.readout{font-size:clamp(1.1rem,2.1vw,1.4rem);font-weight:600;color:var(--ink);line-height:1.35;min-height:2.7em;max-width:44ch;margin-bottom:1.25rem}
+.towers{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,8px);height:clamp(130px,22vw,230px)}
+.towers i{flex:1;background:var(--tower);transition:background-color .15s}
+.towers i.on{background:var(--ink)}
+.rail{position:relative;background:#fff;padding-bottom:2.25rem}
+.rail input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(var(--line),var(--line)) center/100% 10px no-repeat;cursor:grab}
+.rail input:active{cursor:grabbing}
+.rail input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
+.rail input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
+.ends{display:flex;justify-content:space-between;font-weight:600;color:var(--ink)}
+.source{margin-top:.75rem;font-size:.95rem}
+
+.project{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--rule)}
+.project>.wrap{display:grid;gap:2rem}
+.intro{display:grid;gap:.9rem}
+.project figure{margin:0}
+.project img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+figcaption{margin-top:.6rem;font-size:.95rem}
+.detail{display:grid;gap:2rem 3.5rem}
+.detail ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:62ch}
+.detail li{margin-bottom:.5rem}
+.detail li::marker{color:var(--line)}
+table{width:100%;border-collapse:collapse;margin-top:.6rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:.6rem .75rem .6rem 0;border-bottom:1px solid var(--rule)}
+thead th{color:var(--ink);font-weight:600;border-bottom:3px solid var(--line)}
+tbody th{font-weight:400}
+.win{font-weight:800;color:var(--ink)}
+.after{margin-top:.9rem}
+.shots{display:grid;gap:1.5rem;align-items:start}
+
+.close{background:var(--ink);color:#d9e7ee;padding-block:clamp(3rem,7vw,5rem)}
+.close h2,.close h3{color:#fff}
+.close a{color:#fff}
+.close .wrap{display:grid;gap:2.5rem 4rem}
+.close dl{margin:0;display:grid;gap:.9rem}
+.close dt{font-weight:600;color:#fff}
+.close dd{margin:0}
+.mail{display:inline-block;font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:600;margin-top:1rem;overflow-wrap:anywhere}
+
+@media(min-width:860px){
+ .detail{grid-template-columns:1fr 1fr}
+ .shots{grid-template-columns:2.35fr 1fr}
+ .close .wrap{grid-template-columns:1fr 1.1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.towers i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap hero-copy">
+  <h1>Pakkaphon Tangtonglang</h1>
+  <p class="lede">I build machine learning and LLM projects, then check whether they beat the simple answer. I'm a fourth-year Data Science and Business Analytics student at KMITL in Bangkok, looking for an internship or junior role from January 2027.</p>
+  <ul class="links">
+   <li><a href="mailto:pakkaphon123za@gmail.com">Email me</a></li>
+   <li><a href="https://github.com/pakkaphon-tangtonglang">GitHub</a></li>
+   <li><a href="#payments">Payment prediction</a></li>
+   <li><a href="#finance">Thai finance assistant</a></li>
+   <li><a href="#condos">Condo prices</a></li>
+  </ul>
+ </div>
+ <div class="wrap">
+  <p class="readout" id="readout" aria-live="polite">A condo 0.5 km from a BTS Sukhumvit station lists for about 14% less per square metre than one beside it.</p>
+  <div class="towers" id="towers" aria-hidden="true"></div>
+ </div>
+ <div class="rail">
+  <div class="wrap">
+   <input id="km" type="range" min="0" max="2" step="0.1" value="0.5" aria-label="Distance from the station in kilometres">
+   <div class="ends" aria-hidden="true"><span>Station</span><span>2 km away</span></div>
+   <p class="source">Drag to walk away from the station. Tower height is the price per square metre my <a href="#condos">condo model</a> expects, other things equal.</p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="project" id="payments"><div class="wrap">
+ <div class="intro">
+  <h2>Which invoices get paid this week?</h2>
+  <p>Almost all of this company's completed orders passed their document checks, yet the main category still took a median of 85 days from order to first payment. I used a public log of 1.6 million events to find where the time goes and predict what gets paid next.</p>
+ </div>
+ <figure><img src="img/p2p-dashboard.webp" width="1430" height="800" alt="Overview page of the Power BI dashboard on order-to-payment time"><figcaption>Overview page of the three-page Power BI dashboard</figcaption></figure>
+ <div class="detail">
+  <div>
+   <h3>What I did</h3>
+   <ul>
+    <li>Built the tables in DuckDB SQL from 251,734 purchase-order items.</li>
+    <li>Found that five vendors held about half of the slow items in the period I studied.</li>
+    <li>Compared survival models on time-based splits, with tests for data leakage.</li>
+    <li>Put the payment-time predictions behind a FastAPI service on Azure, with automated checks on every commit.</li>
+   </ul>
+   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics">Code and reports</a>, <a href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs">live API</a> (the first request can be slow)</p>
+  </div>
+  <div>
+   <h3>Against the simple answer</h3>
+   <table>
+    <thead><tr><th scope="col">Test</th><th scope="col">My model</th><th scope="col">Simple option</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Paid in the next 7 days (AUC)</th><td class="win">0.93</td><td>0.81, item status lookup</td></tr>
+     <tr><th scope="row">Payment order, from order date (concordance)</th><td>0.81</td><td class="win">0.90, vendor's past payments</td></tr>
+    </tbody>
+   </table>
+   <p class="after">The vendor's own history won the second test, so the API gives that answer first.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="project" id="finance"><div class="wrap">
+ <div class="intro">
+  <h2>A finance assistant that speaks Thai</h2>
+  <p>My senior project answers questions about tax, spending and investments on the web and in LINE. A router sends each question to one or more of six specialist agents, and calculators do the arithmetic instead of the language model.</p>
+ </div>
+ <div class="shots">
+  <figure><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai showing an income tax calculation as a table"><figcaption>An income tax question on the web, answered with the calculator's figures</figcaption></figure>
+  <figure><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai: the bot confirms the question, then sends a stock price and news summary"><figcaption>In LINE, the bot confirms first and answers when ready</figcaption></figure>
+ </div>
+ <div class="detail">
+  <div>
+   <h3>What I did</h3>
+   <ul>
+    <li>Built the agents with LangGraph and Gemini. The router was right on 411 of 430 test calls (95.6%).</li>
+    <li>Built retrieval (RAG) with ChromaDB over 24 Thai finance documents, and compared embedding models before choosing one.</li>
+    <li>Moved slow work to the background so LINE gets a reply within its time limit.</li>
+   </ul>
+   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance">Code and evaluation report</a></p>
+  </div>
+  <div>
+   <h3>Against the simple answer</h3>
+   <table>
+    <thead><tr><th scope="col">Test</th><th scope="col">My system</th><th scope="col">Simple option</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Thai income tax, 2026 rules</th><td class="win">26 of 26</td><td>7 of 8, model without the calculator</td></tr>
+     <tr><th scope="row">Input tokens used</th><td class="win">3.1 times fewer</td><td>One agent with every tool</td></tr>
+     <tr><th scope="row">Tasks completed</th><td>92.2%</td><td class="win">98.9%, one agent with every tool</td></tr>
+    </tbody>
+   </table>
+   <p class="after">Splitting the work cut tokens but finished fewer tasks. That trade-off is in the report.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="project" id="condos"><div class="wrap">
+ <div class="intro">
+  <h2>What a kilometre from the BTS costs</h2>
+  <p>The towers at the top of this page come from this project. I collected 9,599 condo listings, matched each to its nearest station, and measured how price falls with distance on each line.</p>
+ </div>
+ <div class="detail">
+  <div>
+   <h3>What I did</h3>
+   <ul>
+    <li>Fitted a mixed-effects regression, so each transit line gets its own rate.</li>
+    <li>Flagged 663 listings (6.91%) priced below what the model expects.</li>
+    <li>Published the listings on an interactive map.</li>
+   </ul>
+   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo">Code and market brief</a>, <a href="https://pakkaphon-tangtonglang.github.io/bangkok-undervalue-condo/">interactive map</a></p>
+  </div>
+  <div>
+   <h3>What it found</h3>
+   <p class="after">Prices fall fastest along BTS Sukhumvit, by 26.2% per kilometre. Distances are straight lines, not walking routes, and a flagged listing is a reason to look closer, not proof of a bargain.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="close" id="contact"><div class="wrap">
+ <div>
+  <h2>Hiring from January 2027?</h2>
+  <p class="after">I'm open to data science, AI engineering and data analyst roles in Bangkok. Email me for a resume.</p>
+  <a class="mail" href="mailto:pakkaphon123za@gmail.com">pakkaphon123za@gmail.com</a>
+ </div>
+ <dl>
+  <div><dt>Modelling</dt><dd>scikit-learn, XGBoost, statsmodels, survival analysis, regression</dd></div>
+  <div><dt>LLM systems</dt><dd>LangGraph, RAG with ChromaDB, tool calling, evaluation, Gemini</dd></div>
+  <div><dt>Data and dashboards</dt><dd>Python, pandas, SQL (DuckDB, PostgreSQL), Power BI, Excel</dd></div>
+  <div><dt>Shipping</dt><dd>FastAPI, Docker, Azure, GitHub Actions</dd></div>
+  <div><dt>Languages</dt><dd>Thai (native), English (B2, KMITL placement test)</dd></div>
+ </dl>
+</div></footer>
+
+<script>
+// Model result: price per sqm falls 26.2% per km on BTS Sukhumvit, i.e. price = 0.738^km.
+const priceAt = km => Math.pow(1 - 0.262, km);
+const slider = document.getElementById('km');
+const towers = document.getElementById('towers');
+const readout = document.getElementById('readout');
+for (let step = 0; step <= 20; step++) {
+  const tower = document.createElement('i');
+  tower.style.height = priceAt(step / 10) * 100 + '%';
+  towers.append(tower);
+}
+function update() {
+  const km = Number(slider.value);
+  const drop = Math.round((1 - priceAt(km)) * 100);
+  [...towers.children].forEach((tower, i) => tower.classList.toggle('on', i === Math.round(km * 10)));
+  readout.textContent = km === 0
+    ? 'This condo is beside a BTS Sukhumvit station, where prices are highest.'
+    : `A condo ${km.toFixed(1)} km from a BTS Sukhumvit station lists for about ${drop}% less per square metre than one beside it.`;
+  slider.setAttribute('aria-valuetext', `${km.toFixed(1)} km, ${drop}% lower price`);
+}
+slider.addEventListener('input', update);
+update();
+</script>
+</body>
+</html>
