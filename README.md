@@ -8,6 +8,6 @@ It covers three projects:
 - [Agentic AI for personal finance](https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance): a Thai finance assistant built on LLM agents
 - [Bangkok transit property analysis](https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo): how condo prices fall with distance from the train
 
-The slider at the top uses the condo project's result: on BTS Sukhumvit, the price per square metre falls 26.2% per kilometre.
+The map at the top is drawn from the condo project's station data (© OpenStreetMap contributors), and the weekly chart from the payment project's test results. Fonts: Overpass and Sarabun, both under the SIL Open Font License (see `fonts/`).
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it locally.

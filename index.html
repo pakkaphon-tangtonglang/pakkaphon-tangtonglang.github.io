@@ -3,236 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pakkaphon Tangtonglang, data science and AI engineering</title>
-<meta name="description" content="Data science and LLM projects by Pakkaphon Tangtonglang, a fourth-year student at KMITL in Bangkok. Available from January 2027.">
-<meta property="og:title" content="Pakkaphon Tangtonglang, data science and AI engineering">
-<meta property="og:description" content="Three projects: payment prediction, a Thai finance assistant built on LLM agents, and condo prices along the BTS.">
+<title>Pakkaphon Tangtonglang</title>
+<meta name="description" content="Data science and LLM projects by Pakkaphon Tangtonglang, a fourth-year student at KMITL in Bangkok. Looking for an internship or junior role from January 2027.">
+<meta property="og:title" content="Pakkaphon Tangtonglang">
+<meta property="og:description" content="Condo prices along Bangkok's train lines, a payment forecast that missed New Year, and a finance assistant that speaks Thai.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pakkaphon-tangtonglang.github.io/">
 <meta property="og:image" content="https://pakkaphon-tangtonglang.github.io/img/p2p-dashboard.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='13' width='32' height='6' fill='%235c9a2b'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%23123a4d' stroke-width='5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='13' width='32' height='6' fill='%2377bb44'/%3E%3Ccircle cx='16' cy='16' r='9' fill='white' stroke='%23172b36' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#123a4d;--text:#24434f;--sky:#e6f0f5;--line:#5c9a2b;--tower:#b9cfda;--link:#0f5f86;--rule:#c5d6de}
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(fonts/overpass-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(fonts/overpass-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(fonts/overpass-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Sarabun;font-weight:600;font-display:swap;src:url(fonts/sarabun-thai-600-normal.woff2) format("woff2");unicode-range:U+0E00-0E7F}
+:root{--ink:#172b36;--soft:#4b606b;--line:#77bb44;--pick:#1b4f9c;--rule:#cfd9de;--track:#d5dfe4}
 *{box-sizing:border-box}
 html{color-scheme:light;scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--text);font:400 1.0625rem/1.6 Overpass,"Segoe UI",sans-serif}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{color:var(--ink);font-weight:800;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.4rem,6.4vw,4.5rem);letter-spacing:-.025em}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.015em}
-h3{font-size:1.125rem}
-p{margin:0;max-width:66ch}
-a{color:var(--link);text-underline-offset:.2em}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.125rem/1.6 Overpass,Sarabun,"Segoe UI",sans-serif}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5vw,3.9rem)}
+h2{font-size:clamp(1.9rem,3.8vw,2.9rem)}
+p{margin:0 0 1.1rem;max-width:62ch}
+a{color:var(--pick);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--line);outline-offset:4px}
+:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+.small{font-size:1rem;color:var(--soft)}
 
-.hero{background:var(--sky);padding-top:clamp(2rem,5vw,4rem)}
-.hero-copy{display:grid;gap:1.25rem;padding-bottom:2.5rem}
-.lede{font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.45;color:var(--ink);max-width:52ch}
-.links{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;font-weight:600;padding:0;margin:0;list-style:none}
+/* opening: the map is the condo project's own station data */
+.open{display:grid;gap:2rem;padding-block:clamp(1.75rem,4vw,3.5rem) clamp(3.5rem,8vw,6.5rem)}
+.hello p{margin-top:1.3rem;margin-bottom:0}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map path{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.map circle{fill:#fff;stroke-width:2.2}
+.map g.l{transition:opacity .2s}
+.map svg.sel g.l{opacity:.16}
+.map svg.sel g.l.on{opacity:1}
+.map text{font:600 17px Overpass,Sarabun,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.condo h2{font-size:clamp(1.5rem,2.4vw,1.9rem);margin-bottom:.8rem}
+.lines{list-style:none;margin:0 0 1.2rem;padding:0;max-width:30rem}
+.lines button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.6rem 1fr auto;align-items:center;width:100%;min-height:2.4rem;cursor:pointer;border-bottom:1px solid var(--rule)}
+.lines button:focus-visible{outline:3px solid var(--pick)}
+.lines i{width:1.05rem;height:.4rem;background:var(--c)}
+.lines button:hover i,.lines [aria-pressed=true] i{height:1.05rem}
+.lines [aria-pressed=true]{font-weight:800}
+.lines small{font-size:.9rem;font-weight:400;color:var(--soft)}
+.lines b{font-variant-numeric:tabular-nums;font-weight:inherit}
 
-.readout{font-size:clamp(1.1rem,2.1vw,1.4rem);font-weight:600;color:var(--ink);line-height:1.35;min-height:2.7em;max-width:44ch;margin-bottom:1.25rem}
-.towers{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,8px);height:clamp(130px,22vw,230px)}
-.towers i{flex:1;background:var(--tower);transition:background-color .15s}
-.towers i.on{background:var(--ink)}
-.rail{position:relative;background:#fff;padding-bottom:2.25rem}
-.rail input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:44px;margin:0;background:linear-gradient(var(--line),var(--line)) center/100% 10px no-repeat;cursor:grab}
-.rail input:active{cursor:grabbing}
-.rail input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
-.rail input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:7px solid var(--ink)}
-.ends{display:flex;justify-content:space-between;font-weight:600;color:var(--ink)}
-.source{margin-top:.75rem;font-size:.95rem}
+/* payments */
+.pay{background:#eef3f5;padding-block:clamp(3.5rem,8vw,6.5rem)}
+.pay .top{display:grid;gap:1.5rem 4rem}
+.weeks{margin:2.5rem 0 0}
+.weeks table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.weeks caption{text-align:left;font-weight:800;font-size:1.25rem;line-height:1.35;padding-bottom:1rem}
+.weeks caption span{display:block;font-weight:400;font-size:1rem;color:var(--soft)}
+.weeks th,.weeks td{padding:.2rem 0;font-weight:400;text-align:left;white-space:nowrap;line-height:1.3}
+.weeks thead th{font-size:1rem;color:var(--soft);padding-bottom:.5rem;white-space:normal;vertical-align:bottom}
+.weeks .n{text-align:right;padding-left:1rem}
+.weeks .b{width:100%;padding-left:1rem}
+.bar{display:block;height:1.35rem;background:#b3c3cb;min-width:2px;width:calc(var(--w)*1%)}
+.bar i{display:block;height:100%;background:var(--pick);width:calc(var(--s)*1%)}
+.weeks .miss th,.weeks .miss td{font-weight:800}
+.after{display:grid;gap:1.5rem 4rem;margin-top:2.5rem}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
 
-.project{padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--rule)}
-.project>.wrap{display:grid;gap:2rem}
-.intro{display:grid;gap:.9rem}
-.project figure{margin:0}
-.project img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
-figcaption{margin-top:.6rem;font-size:.95rem}
-.detail{display:grid;gap:2rem 3.5rem}
-.detail ul{margin:.6rem 0 0;padding-left:1.1rem;max-width:62ch}
-.detail li{margin-bottom:.5rem}
-.detail li::marker{color:var(--line)}
-table{width:100%;border-collapse:collapse;margin-top:.6rem;font-variant-numeric:tabular-nums}
-th,td{text-align:left;vertical-align:top;padding:.6rem .75rem .6rem 0;border-bottom:1px solid var(--rule)}
-thead th{color:var(--ink);font-weight:600;border-bottom:3px solid var(--line)}
-tbody th{font-weight:400}
-.win{font-weight:800;color:var(--ink)}
-.after{margin-top:.9rem}
-.shots{display:grid;gap:1.5rem;align-items:start}
+/* finance */
+.fin{padding-block:clamp(3.5rem,8vw,6.5rem)}
+.fin .wrap{display:grid;gap:2.5rem 5rem;align-items:start}
+.fin h2{margin-bottom:1.3rem}
+.phone{max-width:25rem}
+.phone img{border-radius:1.1rem}
+.web{margin-top:2rem}
 
-.close{background:var(--ink);color:#d9e7ee;padding-block:clamp(3rem,7vw,5rem)}
-.close h2,.close h3{color:#fff}
-.close a{color:#fff}
-.close .wrap{display:grid;gap:2.5rem 4rem}
-.close dl{margin:0;display:grid;gap:.9rem}
-.close dt{font-weight:600;color:#fff}
-.close dd{margin:0}
-.mail{display:inline-block;font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:600;margin-top:1rem;overflow-wrap:anywhere}
+.end{border-top:6px solid var(--line);padding-block:3rem 4rem}
+.end .wrap{display:grid;gap:2rem 5rem}
+.mail{font-size:clamp(1.25rem,3vw,1.9rem);font-weight:800;overflow-wrap:anywhere}
 
-@media(min-width:860px){
- .detail{grid-template-columns:1fr 1fr}
- .shots{grid-template-columns:2.35fr 1fr}
- .close .wrap{grid-template-columns:1fr 1.1fr}
+@media(min-width:900px){
+ .open{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:4rem;grid-template-rows:auto 1fr}
+ .map{grid-column:2;grid-row:1/3;position:sticky;top:2rem;align-self:start}
+ .pay .top,.after{grid-template-columns:1fr 1fr}
+ .fin .wrap{grid-template-columns:22rem minmax(0,1fr)}
+ .end .wrap{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.towers i{transition:none}}
+@media(max-width:899px){.fin .words{order:-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map g.l{transition:none}}
 </style>
 </head>
 <body>
-<header class="hero">
- <div class="wrap hero-copy">
-  <h1>Pakkaphon Tangtonglang</h1>
-  <p class="lede">I build machine learning and LLM projects, then check whether they beat the simple answer. I'm a fourth-year Data Science and Business Analytics student at KMITL in Bangkok, looking for an internship or junior role from January 2027.</p>
-  <ul class="links">
-   <li><a href="mailto:pakkaphon123za@gmail.com">Email me</a></li>
-   <li><a href="https://github.com/pakkaphon-tangtonglang">GitHub</a></li>
-   <li><a href="#payments">Payment prediction</a></li>
-   <li><a href="#finance">Thai finance assistant</a></li>
-   <li><a href="#condos">Condo prices</a></li>
-  </ul>
- </div>
- <div class="wrap">
-  <p class="readout" id="readout" aria-live="polite">A condo 0.5 km from a BTS Sukhumvit station lists for about 14% less per square metre than one beside it.</p>
-  <div class="towers" id="towers" aria-hidden="true"></div>
- </div>
- <div class="rail">
-  <div class="wrap">
-   <input id="km" type="range" min="0" max="2" step="0.1" value="0.5" aria-label="Distance from the station in kilometres">
-   <div class="ends" aria-hidden="true"><span>Station</span><span>2 km away</span></div>
-   <p class="source">Drag to walk away from the station. Tower height is the price per square metre my <a href="#condos">condo model</a> expects, other things equal.</p>
-  </div>
- </div>
-</header>
-
 <main>
-<section class="project" id="payments"><div class="wrap">
- <div class="intro">
-  <h2>Which invoices get paid this week?</h2>
-  <p>Almost all of this company's completed orders passed their document checks, yet the main category still took a median of 85 days from order to first payment. I used a public log of 1.6 million events to find where the time goes and predict what gets paid next.</p>
+<div class="wrap open">
+ <header class="hello">
+  <h1>Pakkaphon Tangtonglang</h1>
+  <p>I study data science at KMITL in Bangkok, now in my fourth year. I like checking with numbers whether a model holds up, so the projects below include the parts that didn't.</p>
+  <p>I'm looking for an internship or junior role in data science or AI engineering from January 2027. <a href="mailto:pakkaphon123za@gmail.com">Email me</a> or look through my <a href="https://github.com/pakkaphon-tangtonglang">GitHub</a>.</p>
+ </header>
+ <figure class="map">
+<svg viewBox="-12 -14 680 728" role="img" aria-label="Map of Bangkok train lines drawn from station coordinates">
+<g class="l" data-l="srt-light-red-line" stroke="#D32F2F"><path d="M235.1 211.6L249.6 246.8M129.1 269.0L59.5 274.7M235.1 211.6L129.1 269.0"/><circle cx="235.1" cy="211.6" r="3"/><circle cx="249.6" cy="246.8" r="3"/><circle cx="129.1" cy="269.0" r="3"/><circle cx="59.5" cy="274.7" r="3"/></g>
+<g class="l" data-l="mrt-pink-line" stroke="#EC008C"><path d="M253.8 42.1L256.4 26.9M205.0 139.5L209.7 133.8L201.7 111.8L191.0 82.8L184.5 64.9L181.3 50.3L200.3 49.7L225.8 54.2L245.9 60.9L261.6 67.1L283.4 75.0L296.8 79.9L312.4 86.0L325.4 92.8L337.7 100.7L352.3 111.4L362.6 117.9L390.9 133.6L406.4 142.2L417.8 148.5L437.7 159.6L451.4 167.2L467.3 176.1L483.7 189.3L501.7 207.2L517.4 222.4L549.6 229.7L567.7 229.8L592.3 230.1L605.1 238.0M253.8 42.1L245.9 60.9"/><circle cx="253.8" cy="42.1" r="3"/><circle cx="256.4" cy="26.9" r="3"/><circle cx="205.0" cy="139.5" r="3"/><circle cx="209.7" cy="133.8" r="3"/><circle cx="201.7" cy="111.8" r="3"/><circle cx="191.0" cy="82.8" r="3"/><circle cx="184.5" cy="64.9" r="3"/><circle cx="181.3" cy="50.3" r="3"/><circle cx="200.3" cy="49.7" r="3"/><circle cx="225.8" cy="54.2" r="3"/><circle cx="245.9" cy="60.9" r="3"/><circle cx="261.6" cy="67.1" r="3"/><circle cx="283.4" cy="75.0" r="3"/><circle cx="296.8" cy="79.9" r="3"/><circle cx="312.4" cy="86.0" r="3"/><circle cx="325.4" cy="92.8" r="3"/><circle cx="337.7" cy="100.7" r="3"/><circle cx="352.3" cy="111.4" r="3"/><circle cx="362.6" cy="117.9" r="3"/><circle cx="390.9" cy="133.6" r="3"/><circle cx="406.4" cy="142.2" r="3"/><circle cx="417.8" cy="148.5" r="3"/><circle cx="437.7" cy="159.6" r="3"/><circle cx="451.4" cy="167.2" r="3"/><circle cx="467.3" cy="176.1" r="3"/><circle cx="483.7" cy="189.3" r="3"/><circle cx="501.7" cy="207.2" r="3"/><circle cx="517.4" cy="222.4" r="3"/><circle cx="549.6" cy="229.7" r="3"/><circle cx="567.7" cy="229.8" r="3"/><circle cx="592.3" cy="230.1" r="3"/><circle cx="605.1" cy="238.0" r="3"/></g>
+<g class="l" data-l="mrt-yellow-line" stroke="#FFC20E"><path d="M310.7 240.7L328.3 253.8L347.4 264.8L371.9 278.9L383.1 285.3L401.0 295.6L413.3 302.7L431.8 313.4L442.7 327.3L441.3 349.2L434.4 376.7L435.7 397.4L440.1 424.7L444.4 443.9L445.5 463.6L443.8 490.9L441.8 508.1L436.3 532.5L425.3 554.6L413.9 574.4L400.0 580.7L376.2 567.5L351.4 551.6"/><circle cx="310.7" cy="240.7" r="3"/><circle cx="328.3" cy="253.8" r="3"/><circle cx="347.4" cy="264.8" r="3"/><circle cx="371.9" cy="278.9" r="3"/><circle cx="383.1" cy="285.3" r="3"/><circle cx="401.0" cy="295.6" r="3"/><circle cx="413.3" cy="302.7" r="3"/><circle cx="431.8" cy="313.4" r="3"/><circle cx="442.7" cy="327.3" r="3"/><circle cx="441.3" cy="349.2" r="3"/><circle cx="434.4" cy="376.7" r="3"/><circle cx="435.7" cy="397.4" r="3"/><circle cx="440.1" cy="424.7" r="3"/><circle cx="444.4" cy="443.9" r="3"/><circle cx="445.5" cy="463.6" r="3"/><circle cx="443.8" cy="490.9" r="3"/><circle cx="441.8" cy="508.1" r="3"/><circle cx="436.3" cy="532.5" r="3"/><circle cx="425.3" cy="554.6" r="3"/><circle cx="413.9" cy="574.4" r="3"/><circle cx="400.0" cy="580.7" r="3"/><circle cx="376.2" cy="567.5" r="3"/><circle cx="351.4" cy="551.6" r="3"/></g>
+<g class="l" data-l="bts-silom-line" stroke="#007A33"><path d="M235.1 358.5L244.8 370.3L235.3 391.2L225.9 400.4L221.0 406.1L211.3 409.1L197.8 409.9L176.3 405.9L162.2 405.6L145.1 409.1L127.8 418.8L113.3 421.1L92.6 406.1M235.1 358.5L225.5 356.7"/><circle cx="235.1" cy="358.5" r="3"/><circle cx="244.8" cy="370.3" r="3"/><circle cx="235.3" cy="391.2" r="3"/><circle cx="225.9" cy="400.4" r="3"/><circle cx="221.0" cy="406.1" r="3"/><circle cx="211.3" cy="409.1" r="3"/><circle cx="197.8" cy="409.9" r="3"/><circle cx="176.3" cy="405.9" r="3"/><circle cx="162.2" cy="405.6" r="3"/><circle cx="145.1" cy="409.1" r="3"/><circle cx="127.8" cy="418.8" r="3"/><circle cx="113.3" cy="421.1" r="3"/><circle cx="92.6" cy="406.1" r="3"/><circle cx="225.5" cy="356.7" r="3"/></g>
+<g class="l" data-l="mrt-purple-line" stroke="#9B26B6"><path d="M228.6 242.3M0.0 76.7L2.0 98.6L20.9 110.9L47.8 108.8L68.6 107.2L89.1 110.6L109.1 118.9L134.2 119.3L160.2 127.6L179.9 135.9L195.6 138.7L198.8 161.0L199.1 178.3L220.6 196.8L231.9 215.5M228.6 242.3L231.9 215.5"/><circle cx="228.6" cy="242.3" r="3"/><circle cx="0.0" cy="76.7" r="3"/><circle cx="2.0" cy="98.6" r="3"/><circle cx="20.9" cy="110.9" r="3"/><circle cx="47.8" cy="108.8" r="3"/><circle cx="68.6" cy="107.2" r="3"/><circle cx="89.1" cy="110.6" r="3"/><circle cx="109.1" cy="118.9" r="3"/><circle cx="134.2" cy="119.3" r="3"/><circle cx="160.2" cy="127.6" r="3"/><circle cx="179.9" cy="135.9" r="3"/><circle cx="195.6" cy="138.7" r="3"/><circle cx="198.8" cy="161.0" r="3"/><circle cx="199.1" cy="178.3" r="3"/><circle cx="220.6" cy="196.8" r="3"/><circle cx="231.9" cy="215.5" r="3"/></g>
+<g class="l" data-l="srt-dark-red-line" stroke="#8B1A1A"><path d="M354.0 34.1L337.1 64.8L324.1 88.5L297.3 138.6L286.3 159.4L278.6 174.3L263.6 203.0L249.6 246.8"/><circle cx="354.0" cy="34.1" r="3"/><circle cx="337.1" cy="64.8" r="3"/><circle cx="324.1" cy="88.5" r="3"/><circle cx="297.3" cy="138.6" r="3"/><circle cx="286.3" cy="159.4" r="3"/><circle cx="278.6" cy="174.3" r="3"/><circle cx="263.6" cy="203.0" r="3"/><circle cx="249.6" cy="246.8" r="3"/></g>
+<g class="l" data-l="airport-rail-link" stroke="#A0282C"><path d="M640.0 456.0L633.4 393.0L527.0 383.0L442.1 373.1L357.2 363.5L282.8 348.0L249.7 340.3L234.3 336.7"/><circle cx="640.0" cy="456.0" r="3"/><circle cx="633.4" cy="393.0" r="3"/><circle cx="527.0" cy="383.0" r="3"/><circle cx="442.1" cy="373.1" r="3"/><circle cx="357.2" cy="363.5" r="3"/><circle cx="282.8" cy="348.0" r="3"/><circle cx="249.7" cy="340.3" r="3"/><circle cx="234.3" cy="336.7" r="3"/></g>
+<g class="l" data-l="mrt-blue-line" stroke="#1B4F9C"><path d="M122.9 389.1L116.6 368.9L114.0 338.9L121.5 324.5L143.8 297.5L158.8 285.1L180.4 268.7L189.5 256.1L210.4 241.8L228.6 242.3L247.8 249.6L260.5 258.0L270.6 248.4L285.9 229.4L307.1 241.6L310.3 256.1L309.4 274.3L308.4 295.0L301.9 318.8L293.0 335.1L289.4 351.6L285.7 374.1L283.0 402.5L272.6 403.6L256.5 396.9L240.4 390.1L227.4 384.5L203.2 373.9L189.7 365.0L175.5 355.9L161.4 361.0L144.6 372.5L106.1 398.8L91.1 407.2L69.5 416.2L48.8 421.3L26.4 423.1L2.5 425.2"/><circle cx="122.9" cy="389.1" r="3"/><circle cx="116.6" cy="368.9" r="3"/><circle cx="114.0" cy="338.9" r="3"/><circle cx="121.5" cy="324.5" r="3"/><circle cx="143.8" cy="297.5" r="3"/><circle cx="158.8" cy="285.1" r="3"/><circle cx="180.4" cy="268.7" r="3"/><circle cx="189.5" cy="256.1" r="3"/><circle cx="210.4" cy="241.8" r="3"/><circle cx="228.6" cy="242.3" r="3"/><circle cx="247.8" cy="249.6" r="3"/><circle cx="260.5" cy="258.0" r="3"/><circle cx="270.6" cy="248.4" r="3"/><circle cx="285.9" cy="229.4" r="3"/><circle cx="307.1" cy="241.6" r="3"/><circle cx="310.3" cy="256.1" r="3"/><circle cx="309.4" cy="274.3" r="3"/><circle cx="308.4" cy="295.0" r="3"/><circle cx="301.9" cy="318.8" r="3"/><circle cx="293.0" cy="335.1" r="3"/><circle cx="289.4" cy="351.6" r="3"/><circle cx="285.7" cy="374.1" r="3"/><circle cx="283.0" cy="402.5" r="3"/><circle cx="272.6" cy="403.6" r="3"/><circle cx="256.5" cy="396.9" r="3"/><circle cx="240.4" cy="390.1" r="3"/><circle cx="227.4" cy="384.5" r="3"/><circle cx="203.2" cy="373.9" r="3"/><circle cx="189.7" cy="365.0" r="3"/><circle cx="175.5" cy="355.9" r="3"/><circle cx="161.4" cy="361.0" r="3"/><circle cx="144.6" cy="372.5" r="3"/><circle cx="106.1" cy="398.8" r="3"/><circle cx="91.1" cy="407.2" r="3"/><circle cx="69.5" cy="416.2" r="3"/><circle cx="48.8" cy="421.3" r="3"/><circle cx="26.4" cy="423.1" r="3"/><circle cx="2.5" cy="425.2" r="3"/></g>
+<g class="l" data-l="bts-gold-line" stroke="#F2A900"><path d="M178.2 405.4L188.2 395.3L185.7 387.9"/><circle cx="178.2" cy="405.4" r="3"/><circle cx="188.2" cy="395.3" r="3"/><circle cx="185.7" cy="387.9" r="3"/></g>
+<g class="l" data-l="bts-sukhumvit-line" stroke="#77BB44"><path d="M235.1 358.5L230.1 346.5L234.3 336.7L240.4 325.6L249.7 306.7L254.5 293.1L264.0 266.0L271.6 249.1L286.8 222.0L295.1 207.8L301.3 197.0L308.5 184.2L315.0 172.9L323.8 157.5L330.1 146.5L342.8 124.4L351.6 109.6L359.1 95.8L365.7 84.3L374.6 68.6L390.2 41.6L398.2 27.6L405.9 14.1L444.5 0.0M235.1 358.5L251.6 361.4L262.6 363.4L274.6 368.2L283.8 375.0L301.3 387.6L317.7 399.5L330.0 408.5L341.4 417.0L359.6 435.3L367.6 452.3L374.5 466.7L375.4 484.7L366.4 507.2L361.1 520.6L350.0 548.8L342.8 566.4L339.4 596.7L348.3 621.8L352.4 634.0L374.5 653.3L372.4 668.3L367.9 680.5L372.1 700.0"/><circle cx="235.1" cy="358.5" r="3"/><circle cx="230.1" cy="346.5" r="3"/><circle cx="234.3" cy="336.7" r="3"/><circle cx="240.4" cy="325.6" r="3"/><circle cx="249.7" cy="306.7" r="3"/><circle cx="254.5" cy="293.1" r="3"/><circle cx="264.0" cy="266.0" r="3"/><circle cx="271.6" cy="249.1" r="3"/><circle cx="286.8" cy="222.0" r="3"/><circle cx="295.1" cy="207.8" r="3"/><circle cx="301.3" cy="197.0" r="3"/><circle cx="308.5" cy="184.2" r="3"/><circle cx="315.0" cy="172.9" r="3"/><circle cx="323.8" cy="157.5" r="3"/><circle cx="330.1" cy="146.5" r="3"/><circle cx="342.8" cy="124.4" r="3"/><circle cx="351.6" cy="109.6" r="3"/><circle cx="359.1" cy="95.8" r="3"/><circle cx="365.7" cy="84.3" r="3"/><circle cx="374.6" cy="68.6" r="3"/><circle cx="390.2" cy="41.6" r="3"/><circle cx="398.2" cy="27.6" r="3"/><circle cx="405.9" cy="14.1" r="3"/><circle cx="444.5" cy="0.0" r="3"/><circle cx="251.6" cy="361.4" r="3"/><circle cx="262.6" cy="363.4" r="3"/><circle cx="274.6" cy="368.2" r="3"/><circle cx="283.8" cy="375.0" r="3"/><circle cx="301.3" cy="387.6" r="3"/><circle cx="317.7" cy="399.5" r="3"/><circle cx="330.0" cy="408.5" r="3"/><circle cx="341.4" cy="417.0" r="3"/><circle cx="359.6" cy="435.3" r="3"/><circle cx="367.6" cy="452.3" r="3"/><circle cx="374.5" cy="466.7" r="3"/><circle cx="375.4" cy="484.7" r="3"/><circle cx="366.4" cy="507.2" r="3"/><circle cx="361.1" cy="520.6" r="3"/><circle cx="350.0" cy="548.8" r="3"/><circle cx="342.8" cy="566.4" r="3"/><circle cx="339.4" cy="596.7" r="3"/><circle cx="348.3" cy="621.8" r="3"/><circle cx="352.4" cy="634.0" r="3"/><circle cx="374.5" cy="653.3" r="3"/><circle cx="372.4" cy="668.3" r="3"/><circle cx="367.9" cy="680.5" r="3"/><circle cx="372.1" cy="700.0" r="3"/></g>
+<text x="225" y="348" text-anchor="end">สยาม Siam</text>
+<text x="370" y="427" text-anchor="start">อ่อนนุช On Nut</text>
+<text x="371" y="535" text-anchor="start">แบริ่ง Bearing</text>
+<text x="30" y="450" text-anchor="start">เพชรเกษม 48 Phetkasem 48</text>
+<text x="640" y="482" text-anchor="end">สุวรรณภูมิ Suvarnabhumi</text>
+<text x="456" y="6" text-anchor="start">คูคต Khu Khot</text>
+</svg>
+ </figure>
+ <section class="condo" id="condos">
+  <h2>One kilometre further from the train, how much cheaper is the condo?</h2>
+  <ul class="lines" id="lines">
+   <li><button type="button" data-l="bts-sukhumvit-line" aria-pressed="false" style="--c:#77BB44"><i></i><span>BTS Sukhumvit</span><b>−26.2%</b></button></li>
+   <li><button type="button" data-l="bts-gold-line" aria-pressed="false" style="--c:#F2A900"><i></i><span>BTS Gold</span><b>−23.4%</b></button></li>
+   <li><button type="button" data-l="mrt-blue-line" aria-pressed="false" style="--c:#1B4F9C"><i></i><span>MRT Blue</span><b>−19.5%</b></button></li>
+   <li><button type="button" data-l="airport-rail-link" aria-pressed="false" style="--c:#A0282C"><i></i><span>Airport Rail Link</span><b>−17.5%</b></button></li>
+   <li><button type="button" data-l="srt-dark-red-line" aria-pressed="false" style="--c:#8B1A1A"><i></i><span>SRT Dark Red <small>only 39 listings</small></span><b>−15.2%</b></button></li>
+   <li><button type="button" data-l="mrt-purple-line" aria-pressed="false" style="--c:#9B26B6"><i></i><span>MRT Purple <small>only 100 listings</small></span><b>−15.0%</b></button></li>
+   <li><button type="button" data-l="bts-silom-line" aria-pressed="false" style="--c:#007A33"><i></i><span>BTS Silom</span><b>−14.5%</b></button></li>
+   <li><button type="button" data-l="mrt-yellow-line" aria-pressed="false" style="--c:#FFC20E"><i></i><span>MRT Yellow</span><b>−12.4%</b></button></li>
+   <li><button type="button" data-l="mrt-pink-line" aria-pressed="false" style="--c:#EC008C"><i></i><span>MRT Pink <small>only 124 listings</small></span><b>−11.7%</b></button></li>
+   <li><button type="button" data-l="srt-light-red-line" aria-pressed="false" style="--c:#D32F2F"><i></i><span>SRT Light Red <small>only 22 listings</small></span><b>−10.1%</b></button></li>
+  </ul>
+  <p class="small">Change in price per square metre for each kilometre from the station. Pick a line to find it on the map.</p>
+  <p>I collected 9,599 condo listings, matched each one to its nearest station and let every line have its own rate. The model also flags 663 listings priced well below what it expects. Distances are straight lines, so a condo across the river can look closer than it is.</p>
+  <p><a href="https://pakkaphon-tangtonglang.github.io/bangkok-undervalue-condo/">Browse the listings on a map</a> or <a href="https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo">read the code</a>.</p>
+ </section>
+</div>
+
+<section class="pay" id="payments"><div class="wrap">
+ <div class="top">
+  <h2>My payment forecast missed New Year</h2>
+  <div>
+   <p>A company pays its suppliers in weekly runs. Every Wednesday, my model lists which open order items will be paid in the next seven days. I tested it on 13 weeks it had never seen.</p>
+   <p>It ranks items well: AUC 0.93, against 0.81 for a simple lookup of each item's status. The weekly lists are less steady than that number suggests.</p>
+  </div>
  </div>
- <figure><img src="img/p2p-dashboard.webp" width="1430" height="800" alt="Overview page of the Power BI dashboard on order-to-payment time"><figcaption>Overview page of the three-page Power BI dashboard</figcaption></figure>
- <div class="detail">
+ <div class="weeks"><table>
+  <caption>On 2 January, 9,769 items were paid and the model had listed 65<span>Bar length is the number of items paid that week. Blue is the share my list caught.</span></caption>
+  <thead><tr><th scope="col">Week of</th><th scope="col" class="b"></th><th scope="col" class="n">Paid</th><th scope="col" class="n">Caught</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">17 Oct</th><td class="b"><span class="bar" style="--w:10.4"><i style="--s:18.5"></i></span></td><td class="n">1,018</td><td class="n">18%</td></tr>
+   <tr><th scope="row">24 Oct</th><td class="b"><span class="bar" style="--w:83.5"><i style="--s:70.8"></i></span></td><td class="n">8,157</td><td class="n">71%</td></tr>
+   <tr><th scope="row">31 Oct</th><td class="b"><span class="bar" style="--w:16.6"><i style="--s:68.7"></i></span></td><td class="n">1,620</td><td class="n">69%</td></tr>
+   <tr><th scope="row">7 Nov</th><td class="b"><span class="bar" style="--w:60.7"><i style="--s:60.7"></i></span></td><td class="n">5,926</td><td class="n">61%</td></tr>
+   <tr><th scope="row">14 Nov</th><td class="b"><span class="bar" style="--w:10.0"><i style="--s:18.2"></i></span></td><td class="n">978</td><td class="n">18%</td></tr>
+   <tr><th scope="row">21 Nov</th><td class="b"><span class="bar" style="--w:9.1"><i style="--s:12.4"></i></span></td><td class="n">890</td><td class="n">12%</td></tr>
+   <tr><th scope="row">28 Nov</th><td class="b"><span class="bar" style="--w:85.1"><i style="--s:66.0"></i></span></td><td class="n">8,312</td><td class="n">66%</td></tr>
+   <tr><th scope="row">5 Dec</th><td class="b"><span class="bar" style="--w:73.5"><i style="--s:47.8"></i></span></td><td class="n">7,181</td><td class="n">48%</td></tr>
+   <tr><th scope="row">12 Dec</th><td class="b"><span class="bar" style="--w:12.7"><i style="--s:3.3"></i></span></td><td class="n">1,241</td><td class="n">3%</td></tr>
+   <tr><th scope="row">19 Dec</th><td class="b"><span class="bar" style="--w:1.1"><i style="--s:0.0"></i></span></td><td class="n">106</td><td class="n">0%</td></tr>
+   <tr><th scope="row">26 Dec</th><td class="b"><span class="bar" style="--w:0.5"><i style="--s:62.7"></i></span></td><td class="n">51</td><td class="n">63%</td></tr>
+   <tr class="miss"><th scope="row">2 Jan</th><td class="b"><span class="bar" style="--w:100.0"><i style="--s:0.0"></i></span></td><td class="n">9,769</td><td class="n">0%</td></tr>
+   <tr><th scope="row">9 Jan</th><td class="b"><span class="bar" style="--w:64.3"><i style="--s:53.1"></i></span></td><td class="n">6,284</td><td class="n">53%</td></tr>
+  </tbody>
+ </table></div>
+ <div class="after">
   <div>
-   <h3>What I did</h3>
-   <ul>
-    <li>Built the tables in DuckDB SQL from 251,734 purchase-order items.</li>
-    <li>Found that five vendors held about half of the slow items in the period I studied.</li>
-    <li>Compared survival models on time-based splits, with tests for data leakage.</li>
-    <li>Put the payment-time predictions behind a FastAPI service on Azure, with automated checks on every commit.</li>
-   </ul>
-   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics">Code and reports</a>, <a href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs">live API</a> (the first request can be slow)</p>
+   <p>The holiday moved the payment run and the model had no way to know. The week before, it listed 8,785 items and 51 were paid. The company's own payment calendar would be the first thing I'd add.</p>
+   <p>Predicting the exact number of days went worse. Looking up how fast a supplier was paid before ranked new orders better than my survival models did (concordance 0.90 against 0.81), so the API gives the supplier's history first.</p>
+   <p>The data is a public log of 1.6 million events. I built the tables in DuckDB SQL, the dashboard in Power BI and the API with FastAPI on Azure.</p>
+   <p><a href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics">Read the code and reports</a> or <a href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs">try the API</a>, which can take a while to wake up.</p>
   </div>
-  <div>
-   <h3>Against the simple answer</h3>
-   <table>
-    <thead><tr><th scope="col">Test</th><th scope="col">My model</th><th scope="col">Simple option</th></tr></thead>
-    <tbody>
-     <tr><th scope="row">Paid in the next 7 days (AUC)</th><td class="win">0.93</td><td>0.81, item status lookup</td></tr>
-     <tr><th scope="row">Payment order, from order date (concordance)</th><td>0.81</td><td class="win">0.90, vendor's past payments</td></tr>
-    </tbody>
-   </table>
-   <p class="after">The vendor's own history won the second test, so the API gives that answer first.</p>
-  </div>
+  <figure><img src="img/p2p-dashboard.webp" width="1430" height="800" loading="lazy" alt="Power BI dashboard: days from invoice to payment by spend area, with Packaging slowest at 69 days, and slow items by month"><figcaption>The dashboard's first page. Packaging invoices wait longest, at a median of 69 days.</figcaption></figure>
  </div>
 </div></section>
 
-<section class="project" id="finance"><div class="wrap">
- <div class="intro">
-  <h2>A finance assistant that speaks Thai</h2>
-  <p>My senior project answers questions about tax, spending and investments on the web and in LINE. A router sends each question to one or more of six specialist agents, and calculators do the arithmetic instead of the language model.</p>
- </div>
- <div class="shots">
-  <figure><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai showing an income tax calculation as a table"><figcaption>An income tax question on the web, answered with the calculator's figures</figcaption></figure>
-  <figure><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai: the bot confirms the question, then sends a stock price and news summary"><figcaption>In LINE, the bot confirms first and answers when ready</figcaption></figure>
- </div>
- <div class="detail">
-  <div>
-   <h3>What I did</h3>
-   <ul>
-    <li>Built the agents with LangGraph and Gemini. The router was right on 411 of 430 test calls (95.6%).</li>
-    <li>Built retrieval (RAG) with ChromaDB over 24 Thai finance documents, and compared embedding models before choosing one.</li>
-    <li>Moved slow work to the background so LINE gets a reply within its time limit.</li>
-   </ul>
-   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance">Code and evaluation report</a></p>
-  </div>
-  <div>
-   <h3>Against the simple answer</h3>
-   <table>
-    <thead><tr><th scope="col">Test</th><th scope="col">My system</th><th scope="col">Simple option</th></tr></thead>
-    <tbody>
-     <tr><th scope="row">Thai income tax, 2026 rules</th><td class="win">26 of 26</td><td>7 of 8, model without the calculator</td></tr>
-     <tr><th scope="row">Input tokens used</th><td class="win">3.1 times fewer</td><td>One agent with every tool</td></tr>
-     <tr><th scope="row">Tasks completed</th><td>92.2%</td><td class="win">98.9%, one agent with every tool</td></tr>
-    </tbody>
-   </table>
-   <p class="after">Splitting the work cut tokens but finished fewer tasks. That trade-off is in the report.</p>
-  </div>
- </div>
-</div></section>
-
-<section class="project" id="condos"><div class="wrap">
- <div class="intro">
-  <h2>What a kilometre from the BTS costs</h2>
-  <p>The towers at the top of this page come from this project. I collected 9,599 condo listings, matched each to its nearest station, and measured how price falls with distance on each line.</p>
- </div>
- <div class="detail">
-  <div>
-   <h3>What I did</h3>
-   <ul>
-    <li>Fitted a mixed-effects regression, so each transit line gets its own rate.</li>
-    <li>Flagged 663 listings (6.91%) priced below what the model expects.</li>
-    <li>Published the listings on an interactive map.</li>
-   </ul>
-   <p class="after"><a href="https://github.com/pakkaphon-tangtonglang/bangkok-undervalue-condo">Code and market brief</a>, <a href="https://pakkaphon-tangtonglang.github.io/bangkok-undervalue-condo/">interactive map</a></p>
-  </div>
-  <div>
-   <h3>What it found</h3>
-   <p class="after">Prices fall fastest along BTS Sukhumvit, by 26.2% per kilometre. Distances are straight lines, not walking routes, and a flagged listing is a reason to look closer, not proof of a bargain.</p>
-  </div>
+<section class="fin" id="finance"><div class="wrap">
+ <figure class="phone"><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai. Asked how Apple is doing, the bot says to wait 10 to 15 seconds, then sends the share price and a news summary"><figcaption>"How's Apple doing?" The bot replies at once that it's working on it, because LINE won't wait for a slow answer.</figcaption></figure>
+ <div class="words">
+  <h2>Six agents used fewer tokens than one, and finished less</h2>
+  <p>My senior project is a personal finance assistant you can talk to in Thai, on the web or in LINE. A router reads each message and passes it to six specialist agents for things like tax, spending and investments. It picked correctly on 411 of 430 test calls.</p>
+  <p>I also built the obvious alternative, one agent holding every tool. It completed 98.9% of the test tasks and mine completed 92.2%. Mine used 3.1 times fewer input tokens. Which one is better depends on what a failed task costs you.</p>
+  <p>Tax was the clearer win. The language model never does the arithmetic: it calls a calculator I wrote for the 2026 rules, which got all 26 test cases right. Without the calculator, the model still used the old social security cap.</p>
+  <p>For general questions it searches 24 Thai finance documents first and answers from what it finds (RAG, with ChromaDB). It runs on LangGraph and Gemini. <a href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance">Read the code and the evaluation report</a>.</p>
+  <figure class="web"><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai with a table that works out income tax on a salary of 50,000 baht a month"><figcaption>Income tax on a 50,000 baht salary with one child, worked out line by line.</figcaption></figure>
  </div>
 </div></section>
 </main>
 
-<footer class="close" id="contact"><div class="wrap">
+<footer class="end"><div class="wrap">
  <div>
-  <h2>Hiring from January 2027?</h2>
-  <p class="after">I'm open to data science, AI engineering and data analyst roles in Bangkok. Email me for a resume.</p>
+  <p>Hiring for January 2027 or later? I'll send a resume.</p>
   <a class="mail" href="mailto:pakkaphon123za@gmail.com">pakkaphon123za@gmail.com</a>
  </div>
- <dl>
-  <div><dt>Modelling</dt><dd>scikit-learn, XGBoost, statsmodels, survival analysis, regression</dd></div>
-  <div><dt>LLM systems</dt><dd>LangGraph, RAG with ChromaDB, tool calling, evaluation, Gemini</dd></div>
-  <div><dt>Data and dashboards</dt><dd>Python, pandas, SQL (DuckDB, PostgreSQL), Power BI, Excel</dd></div>
-  <div><dt>Shipping</dt><dd>FastAPI, Docker, Azure, GitHub Actions</dd></div>
-  <div><dt>Languages</dt><dd>Thai (native), English (B2, KMITL placement test)</dd></div>
- </dl>
+ <div>
+  <p>I mostly work in Python and SQL, with scikit-learn, XGBoost and statsmodels for models, LangGraph for agents, Power BI for dashboards, and FastAPI, Docker and Azure to put things online. I speak Thai and English (B2).</p>
+  <p class="small">Station positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Set in Overpass and Sarabun.</p>
+ </div>
 </div></footer>
 
 <script>
-// Model result: price per sqm falls 26.2% per km on BTS Sukhumvit, i.e. price = 0.738^km.
-const priceAt = km => Math.pow(1 - 0.262, km);
-const slider = document.getElementById('km');
-const towers = document.getElementById('towers');
-const readout = document.getElementById('readout');
-for (let step = 0; step <= 20; step++) {
-  const tower = document.createElement('i');
-  tower.style.height = priceAt(step / 10) * 100 + '%';
-  towers.append(tower);
+const map = document.querySelector('.map svg');
+const buttons = [...document.querySelectorAll('#lines button')];
+function pick(id) {
+  map.classList.toggle('sel', Boolean(id));
+  map.querySelectorAll('g.l').forEach(g => g.classList.toggle('on', g.dataset.l === id));
+  buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === id)));
 }
-function update() {
-  const km = Number(slider.value);
-  const drop = Math.round((1 - priceAt(km)) * 100);
-  [...towers.children].forEach((tower, i) => tower.classList.toggle('on', i === Math.round(km * 10)));
-  readout.textContent = km === 0
-    ? 'This condo is beside a BTS Sukhumvit station, where prices are highest.'
-    : `A condo ${km.toFixed(1)} km from a BTS Sukhumvit station lists for about ${drop}% less per square metre than one beside it.`;
-  slider.setAttribute('aria-valuetext', `${km.toFixed(1)} km, ${drop}% lower price`);
-}
-slider.addEventListener('input', update);
-update();
+buttons.forEach(b => b.addEventListener('click', () =>
+  pick(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.l)));
 </script>
 </body>
 </html>
