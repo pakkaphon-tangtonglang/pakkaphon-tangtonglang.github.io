@@ -10,4 +10,6 @@ It covers three projects:
 
 The map at the top is drawn from the condo project's station data (© OpenStreetMap contributors), and the weekly chart from the payment project's test results. Fonts: Overpass and Sarabun, both under the SIL Open Font License (see `fonts/`).
 
+The chart's guide line and readout follow the idea of [Hover Trace Bar Chart](https://21st.dev/@LegionWebDev/components/hover-trace-bar-chart) (Evil Charts), rewritten without React.
+
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it locally.

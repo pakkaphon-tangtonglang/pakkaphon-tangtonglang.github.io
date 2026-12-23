@@ -65,6 +65,23 @@ a:hover{text-decoration-thickness:2px}
 .bar{display:block;height:1.35rem;background:#b3c3cb;min-width:2px;width:calc(var(--w)*1%)}
 .bar i{display:block;height:100%;background:var(--pick);width:calc(var(--s)*1%)}
 .weeks .miss th,.weeks .miss td{font-weight:800}
+.weeks tbody button{all:unset;cursor:pointer;display:block;width:100%}
+.weeks tbody button:focus-visible{outline:3px solid var(--pick);outline-offset:1px}
+.weeks tbody tr{cursor:pointer}
+.weeks tbody{position:relative}
+.weeks tr.now .bar{outline:2px solid var(--ink);outline-offset:1px}
+.trace{position:absolute;top:0;bottom:0;left:0;width:0;border-left:2px dashed var(--ink);pointer-events:none;opacity:0;transition:transform .25s cubic-bezier(.2,.9,.3,1.15),opacity .15s}
+.trace.show{opacity:.55}
+.read{min-height:3.2em;margin:1rem 0 0;font-weight:600}
+.weeks .holder{position:relative}
+.zoom{all:unset;display:block;cursor:zoom-in;width:100%}
+.zoom:focus-visible{outline:3px solid var(--pick);outline-offset:3px}
+dialog{border:0;padding:0;background:#fff;max-width:96vw;max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgb(23 43 54/.82)}
+dialog img{display:block;max-width:none;width:max(min(1430px,94vw),900px);height:auto}
+dialog img.tall{width:min(696px,94vw)}
+dialog form{position:sticky;top:0;left:0;width:min(96vw,100%);background:#fff;padding:.5rem 1rem;z-index:1}
+dialog form button{font:600 1rem Overpass,sans-serif;color:var(--ink);background:none;border:2px solid var(--ink);padding:.5rem 1rem;min-height:2.75rem;cursor:pointer}
 .after{display:grid;gap:1.5rem 4rem;margin-top:2.5rem}
 figure{margin:0}
 figure img{display:block;width:100%;height:auto}
@@ -90,7 +107,7 @@ figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
  .end .wrap{grid-template-columns:1fr 1fr}
 }
 @media(max-width:899px){.fin .words{order:-1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map g.l{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map g.l,.trace{transition:none}}
 </style>
 </head>
 <body>
@@ -149,25 +166,26 @@ figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
    <p>It ranks items well: AUC 0.93, against 0.81 for a simple lookup of each item's status. The weekly lists are less steady than that number suggests.</p>
   </div>
  </div>
- <div class="weeks"><table>
+ <div class="weeks"><div class="holder"><table>
   <caption>On 2 January, 9,769 items were paid and the model had listed 65<span>Bar length is the number of items paid that week. Blue is the share my list caught.</span></caption>
   <thead><tr><th scope="col">Week of</th><th scope="col" class="b"></th><th scope="col" class="n">Paid</th><th scope="col" class="n">Caught</th></tr></thead>
   <tbody>
-   <tr><th scope="row">17 Oct</th><td class="b"><span class="bar" style="--w:10.4"><i style="--s:18.5"></i></span></td><td class="n">1,018</td><td class="n">18%</td></tr>
-   <tr><th scope="row">24 Oct</th><td class="b"><span class="bar" style="--w:83.5"><i style="--s:70.8"></i></span></td><td class="n">8,157</td><td class="n">71%</td></tr>
-   <tr><th scope="row">31 Oct</th><td class="b"><span class="bar" style="--w:16.6"><i style="--s:68.7"></i></span></td><td class="n">1,620</td><td class="n">69%</td></tr>
-   <tr><th scope="row">7 Nov</th><td class="b"><span class="bar" style="--w:60.7"><i style="--s:60.7"></i></span></td><td class="n">5,926</td><td class="n">61%</td></tr>
-   <tr><th scope="row">14 Nov</th><td class="b"><span class="bar" style="--w:10.0"><i style="--s:18.2"></i></span></td><td class="n">978</td><td class="n">18%</td></tr>
-   <tr><th scope="row">21 Nov</th><td class="b"><span class="bar" style="--w:9.1"><i style="--s:12.4"></i></span></td><td class="n">890</td><td class="n">12%</td></tr>
-   <tr><th scope="row">28 Nov</th><td class="b"><span class="bar" style="--w:85.1"><i style="--s:66.0"></i></span></td><td class="n">8,312</td><td class="n">66%</td></tr>
-   <tr><th scope="row">5 Dec</th><td class="b"><span class="bar" style="--w:73.5"><i style="--s:47.8"></i></span></td><td class="n">7,181</td><td class="n">48%</td></tr>
-   <tr><th scope="row">12 Dec</th><td class="b"><span class="bar" style="--w:12.7"><i style="--s:3.3"></i></span></td><td class="n">1,241</td><td class="n">3%</td></tr>
-   <tr><th scope="row">19 Dec</th><td class="b"><span class="bar" style="--w:1.1"><i style="--s:0.0"></i></span></td><td class="n">106</td><td class="n">0%</td></tr>
-   <tr><th scope="row">26 Dec</th><td class="b"><span class="bar" style="--w:0.5"><i style="--s:62.7"></i></span></td><td class="n">51</td><td class="n">63%</td></tr>
-   <tr class="miss"><th scope="row">2 Jan</th><td class="b"><span class="bar" style="--w:100.0"><i style="--s:0.0"></i></span></td><td class="n">9,769</td><td class="n">0%</td></tr>
-   <tr><th scope="row">9 Jan</th><td class="b"><span class="bar" style="--w:64.3"><i style="--s:53.1"></i></span></td><td class="n">6,284</td><td class="n">53%</td></tr>
+   <tr data-listed="326" data-hit="58% of them were paid"><th scope="row"><button type="button">17 Oct</button></th><td class="b"><span class="bar" style="--w:10.4"><i style="--s:18.5"></i></span></td><td class="n">1,018</td><td class="n">18%</td></tr>
+   <tr data-listed="9,156" data-hit="63% of them were paid"><th scope="row"><button type="button">24 Oct</button></th><td class="b"><span class="bar" style="--w:83.5"><i style="--s:70.8"></i></span></td><td class="n">8,157</td><td class="n">71%</td></tr>
+   <tr data-listed="3,311" data-hit="34% of them were paid"><th scope="row"><button type="button">31 Oct</button></th><td class="b"><span class="bar" style="--w:16.6"><i style="--s:68.7"></i></span></td><td class="n">1,620</td><td class="n">69%</td></tr>
+   <tr data-listed="4,990" data-hit="72% of them were paid"><th scope="row"><button type="button">7 Nov</button></th><td class="b"><span class="bar" style="--w:60.7"><i style="--s:60.7"></i></span></td><td class="n">5,926</td><td class="n">61%</td></tr>
+   <tr data-listed="300" data-hit="59% of them were paid"><th scope="row"><button type="button">14 Nov</button></th><td class="b"><span class="bar" style="--w:10.0"><i style="--s:18.2"></i></span></td><td class="n">978</td><td class="n">18%</td></tr>
+   <tr data-listed="339" data-hit="32% of them were paid"><th scope="row"><button type="button">21 Nov</button></th><td class="b"><span class="bar" style="--w:9.1"><i style="--s:12.4"></i></span></td><td class="n">890</td><td class="n">12%</td></tr>
+   <tr data-listed="9,101" data-hit="60% of them were paid"><th scope="row"><button type="button">28 Nov</button></th><td class="b"><span class="bar" style="--w:85.1"><i style="--s:66.0"></i></span></td><td class="n">8,312</td><td class="n">66%</td></tr>
+   <tr data-listed="4,831" data-hit="71% of them were paid"><th scope="row"><button type="button">5 Dec</button></th><td class="b"><span class="bar" style="--w:73.5"><i style="--s:47.8"></i></span></td><td class="n">7,181</td><td class="n">48%</td></tr>
+   <tr data-listed="76" data-hit="54% of them were paid"><th scope="row"><button type="button">12 Dec</button></th><td class="b"><span class="bar" style="--w:12.7"><i style="--s:3.3"></i></span></td><td class="n">1,241</td><td class="n">3%</td></tr>
+   <tr data-listed="135" data-hit="none of them were paid"><th scope="row"><button type="button">19 Dec</button></th><td class="b"><span class="bar" style="--w:1.1"><i style="--s:0.0"></i></span></td><td class="n">106</td><td class="n">0%</td></tr>
+   <tr data-listed="8,785" data-hit="under 1% of them were paid"><th scope="row"><button type="button">26 Dec</button></th><td class="b"><span class="bar" style="--w:0.5"><i style="--s:62.7"></i></span></td><td class="n">51</td><td class="n">63%</td></tr>
+   <tr class="miss" data-listed="65" data-hit="2% of them were paid"><th scope="row"><button type="button">2 Jan</button></th><td class="b"><span class="bar" style="--w:100.0"><i style="--s:0.0"></i></span></td><td class="n">9,769</td><td class="n">0%</td></tr>
+   <tr data-listed="5,661" data-hit="59% of them were paid"><th scope="row"><button type="button">9 Jan</button></th><td class="b"><span class="bar" style="--w:64.3"><i style="--s:53.1"></i></span></td><td class="n">6,284</td><td class="n">53%</td></tr>
   </tbody>
- </table></div>
+ </table><span class="trace" id="trace"></span></div>
+ <p class="read" id="read" aria-live="polite">Pick a week to see how long my list was and how much of it was right.</p></div>
  <div class="after">
   <div>
    <p>The holiday moved the payment run and the model had no way to know. The week before, it listed 8,785 items and 51 were paid. The company's own payment calendar would be the first thing I'd add.</p>
@@ -175,19 +193,19 @@ figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
    <p>The data is a public log of 1.6 million events. I built the tables in DuckDB SQL, the dashboard in Power BI and the API with FastAPI on Azure.</p>
    <p><a href="https://github.com/pakkaphon-tangtonglang/p2p-payment-analytics">Read the code and reports</a> or <a href="https://pakkaphon-p2p-payment-analytics.azurewebsites.net/docs">try the API</a>, which can take a while to wake up.</p>
   </div>
-  <figure><img src="img/p2p-dashboard.webp" width="1430" height="800" loading="lazy" alt="Power BI dashboard: days from invoice to payment by spend area, with Packaging slowest at 69 days, and slow items by month"><figcaption>The dashboard's first page. Packaging invoices wait longest, at a median of 69 days.</figcaption></figure>
+  <figure><button class="zoom" type="button" title="Enlarge"><img src="img/p2p-dashboard.webp" width="1430" height="800" loading="lazy" alt="Power BI dashboard: days from invoice to payment by spend area, with Packaging slowest at 69 days, and slow items by month"></button><figcaption>The dashboard's first page. Packaging invoices wait longest, at a median of 69 days.</figcaption></figure>
  </div>
 </div></section>
 
 <section class="fin" id="finance"><div class="wrap">
- <figure class="phone"><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai. Asked how Apple is doing, the bot says to wait 10 to 15 seconds, then sends the share price and a news summary"><figcaption>"How's Apple doing?" The bot replies at once that it's working on it, because LINE won't wait for a slow answer.</figcaption></figure>
+ <figure class="phone"><button class="zoom" type="button" title="Enlarge"><img src="img/line-answer.webp" width="696" height="820" loading="lazy" alt="LINE chat in Thai. Asked how Apple is doing, the bot says to wait 10 to 15 seconds, then sends the share price and a news summary"></button><figcaption>"How's Apple doing?" The bot replies at once that it's working on it, because LINE won't wait for a slow answer.</figcaption></figure>
  <div class="words">
   <h2>Six agents used fewer tokens than one, and finished less</h2>
   <p>My senior project is a personal finance assistant you can talk to in Thai, on the web or in LINE. A router reads each message and passes it to six specialist agents for things like tax, spending and investments. It picked correctly on 411 of 430 test calls.</p>
   <p>I also built the obvious alternative, one agent holding every tool. It completed 98.9% of the test tasks and mine completed 92.2%. Mine used 3.1 times fewer input tokens. Which one is better depends on what a failed task costs you.</p>
   <p>Tax was the clearer win. The language model never does the arithmetic: it calls a calculator I wrote for the 2026 rules, which got all 26 test cases right. Without the calculator, the model still used the old social security cap.</p>
   <p>For general questions it searches 24 Thai finance documents first and answers from what it finds (RAG, with ChromaDB). It runs on LangGraph and Gemini. <a href="https://github.com/pakkaphon-tangtonglang/agenticaiforpersonalfinance">Read the code and the evaluation report</a>.</p>
-  <figure class="web"><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai with a table that works out income tax on a salary of 50,000 baht a month"><figcaption>Income tax on a 50,000 baht salary with one child, worked out line by line.</figcaption></figure>
+  <figure class="web"><button class="zoom" type="button" title="Enlarge"><img src="img/chat-tax.webp" width="1440" height="614" loading="lazy" alt="Web chat in Thai with a table that works out income tax on a salary of 50,000 baht a month"></button><figcaption>Income tax on a 50,000 baht salary with one child, worked out line by line.</figcaption></figure>
  </div>
 </div></section>
 </main>
@@ -203,6 +221,8 @@ figcaption{margin-top:.6rem;font-size:1rem;color:var(--soft);max-width:60ch}
  </div>
 </div></footer>
 
+<dialog id="big" aria-label="Enlarged screenshot"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
+
 <script>
 const map = document.querySelector('.map svg');
 const buttons = [...document.querySelectorAll('#lines button')];
@@ -213,6 +233,39 @@ function pick(id) {
 }
 buttons.forEach(b => b.addEventListener('click', () =>
   pick(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.l)));
+
+// Weekly chart: a guide line at the chosen bar's end, to compare it with the other weeks.
+const trace = document.getElementById('trace');
+const read = document.getElementById('read');
+const rows = [...document.querySelectorAll('.weeks tbody tr')];
+function show(row) {
+  rows.forEach(r => r.classList.toggle('now', r === row));
+  const box = trace.parentElement.getBoundingClientRect();
+  const x = row.querySelector('.bar').getBoundingClientRect().right - box.left;
+  const top = rows[0].getBoundingClientRect().top - box.top;
+  trace.style.top = `${top}px`;
+  trace.style.transform = `translateX(${x}px)`;
+  trace.classList.add('show');
+  read.textContent = `Week of ${row.querySelector('th').textContent}: I listed ${row.dataset.listed} items and ${row.dataset.hit}.`;
+}
+rows.forEach(row => {
+  row.addEventListener('pointerenter', () => show(row));
+  row.addEventListener('click', () => show(row));
+  row.querySelector('button').addEventListener('focus', () => show(row));
+});
+addEventListener('resize', () => { const now = rows.find(r => r.classList.contains('now')); if (now) show(now); });
+
+// Screenshots open larger: their text is too small to read on a phone.
+const big = document.getElementById('big');
+document.querySelectorAll('.zoom').forEach(button => button.addEventListener('click', () => {
+  const from = button.querySelector('img');
+  const img = big.querySelector('img');
+  img.src = from.src;
+  img.alt = from.alt;
+  img.className = from.width < from.height ? 'tall' : '';
+  big.showModal();
+}));
+big.addEventListener('click', event => { if (event.target === big) big.close(); });
 </script>
 </body>
 </html>
