@@ -88,7 +88,7 @@ html[lang=en] .project h2{line-height:1.1}
 .project header p{margin:1rem 0 0;max-width:27rem;line-height:1.7}
 .project .stats{margin:1.5rem 0 0}
 .project .stats dd{color:inherit}
-.blue{color:#3f628c}.orange{color:#a04c2b}
+.blue{color:#3a5b83}.green{color:#376229}.red{color:#a12f3b}
 .reading{padding-block:1rem 3rem}
 .reading .card{margin:0}
 /* the details slide over the scene as one solid sheet, so nothing shows through while reading */
@@ -143,8 +143,51 @@ html[lang=en] .project h2{line-height:1.1}
 }
 /* past the opening screen the name tag would sit on the text, so it steps aside */
 .has3d:has(.intro.away) .bar .name{opacity:0;pointer-events:none}
-.stats dd,.blue,.orange{white-space:nowrap}
+.stats dd,.blue,.green,.red{white-space:nowrap}
 /* the technical name, beside the big number or heading it belongs to */
 .stats small{font-size:.95rem;font-weight:500;opacity:.8}
 .accordion h4 small{display:block;font-size:.8rem;font-weight:400;color:var(--muted-foreground);margin-top:.15rem}
 @media(max-width:759px){.stats small{display:block;font-size:.66rem}}
+
+/* the payment story: five screens and a stepper that stays while they pass
+   (after Process Stepper by floo.design, MIT, https://21st.dev/@floodesign/components/process-stepper-line-art) */
+.stepper{display:none}
+.has3d .stepper{display:block;position:sticky;top:0;height:0;z-index:21}
+.stepper .wrap{display:flex;align-items:center;gap:.35rem;height:3.6rem;width:fit-content;margin-left:max(1rem,calc((100% - 1120px)/2))}
+.stepper a{display:flex;align-items:center;height:2rem;min-width:2rem;justify-content:center;border-radius:99rem;background:rgb(255 255 255/.65);color:#2e3440;text-decoration:none;font-size:.85rem;overflow:hidden}
+.stepper i{font-style:normal;font-weight:600;width:2rem;text-align:center;flex:none}
+.stepper b{display:grid;grid-template-columns:0fr;font-weight:600;white-space:nowrap;transition:grid-template-columns .35s,padding .35s}
+.stepper b span{overflow:hidden;min-width:0}
+.stepper [aria-current]{background:#2e3440;color:#fff}
+.stepper [aria-current] b{grid-template-columns:1fr;padding-right:.9rem}
+.stepper a:focus-visible{outline:3px solid #496b95;outline-offset:2px}
+.has3d .acts .act:not(:last-child) .flight{height:90vh}
+html:not(.has3d) .act+.act{margin-top:2.5rem}
+.label.wait,.label.vendor{font-size:.9rem}.label.payday,.label.alarm{font-size:1rem}
+/* two models side by side (after Comparison Table by Mohammad Shehadeh, MIT, https://21st.dev/@mohammadshehadeh/components/comparison-02) */
+.compare{border-top:1px solid var(--border);padding-top:1.5rem}
+.compare h3{font-weight:700;margin:0}
+.compare p{margin:.3rem 0 0}
+.compare table{width:100%;border-collapse:separate;border-spacing:0;margin-top:1rem;table-layout:fixed;border:1px solid #c3ccd9;border-radius:.7rem;overflow:hidden}
+.compare th,.compare td{padding:.65rem .9rem;text-align:left;vertical-align:top;line-height:1.6;overflow-wrap:anywhere;border-bottom:1px solid #c3ccd9;border-right:1px solid #c3ccd9}
+.compare tr>:last-child{border-right:0}
+.compare tbody tr:last-child>*{border-bottom:0}
+.compare thead>tr>*{background:#496b95;color:#fff;font-weight:700}
+.compare thead small{display:block;font-size:.8rem;font-weight:400}
+.compare tbody th{background:#eceff4;font-weight:600}
+.compare tbody tr:last-child td{font-weight:600}
+.learned{display:grid;gap:.8rem;margin:1.2rem 0 0}
+.learned div{padding:.8rem 1rem;border-radius:.7rem;background:#e6ecf5}
+.learned .good{background:#e4efdf}
+.learned .bad{background:#f7e1e2}
+.learned dt{font-weight:700}
+.learned dd{margin:.2rem 0 0;line-height:1.65}
+@media(min-width:760px){.learned{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:759px){
+ .stepper .wrap{gap:.15rem}.stepper a{height:1.6rem;min-width:1.5rem;font-size:.72rem}.stepper i{width:1.5rem}.stepper [aria-current] b{padding-right:.6rem}
+ .label.wait,.label.vendor{font-size:.68rem}.label.payday,.label.alarm{font-size:.8rem}
+ .compare th,.compare td{padding:.5rem .4rem;font-size:.85rem}
+ .compare thead td{width:29%}
+ .compare td b{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.stepper b{transition:none}}

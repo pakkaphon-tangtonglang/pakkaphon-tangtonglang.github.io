@@ -21,8 +21,9 @@ const day = w => (isThai() ? w.day.replace(/[A-Z][a-z]+/, m => TH_MONTH[m]) : w.
 const chart = new Chart(document.getElementById('weeks'), {
   type: 'bar',
   data: { labels: [], datasets: [
-    { data: WEEKS.map(w => w.caught), backgroundColor: '#5e81ac' },
-    { data: WEEKS.map(w => w.paid - w.caught), backgroundColor: '#cdd5e1' },
+    { data: WEEKS.map(w => w.caught), backgroundColor: '#6fa062' },
+    // red only where a big week was missed almost entirely
+    { data: WEEKS.map(w => w.paid - w.caught), backgroundColor: WEEKS.map(w => (w.paid > 5000 && w.caught / w.paid < 0.05 ? '#c25a62' : '#cdd5e1')) },
   ] },
   options: {
     maintainAspectRatio: false,

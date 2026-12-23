@@ -34,7 +34,7 @@ floor.receiveShadow = true;
 floor.renderOrder = -1;          // always over the river, never fighting it for depth
 scene.add(floor);
 
-// ---- the four arrangements: x, y, z, width, height, colour ----
+// ---- the arrangements: x, y, z, width, height, colour ----
 const WHITE = new THREE.Color('#fbfcfe');
 const lineColor = LINES.map(l => new THREE.Color(l.color));
 const city = CITY.map(([x, z, price, line]) => {
@@ -45,7 +45,7 @@ const city = CITY.map(([x, z, price, line]) => {
 // seen from above in the last view, the same city needs taller blocks
 const cityAbove = city.map(b => ({ ...b, h: b.h * 2, y: b.y * 2 }));
 
-const weeks = window.WEEKS;
+const weeks = window.WEEKS, GREEN = '#6fa062', RED = '#c25a62';
 const COL = 3.25, BLOCK = 0.66;
 const colX = i => (i - (weeks.length - 1) / 2) * COL;
 const bars = [];
@@ -54,9 +54,29 @@ weeks.forEach((week, i) => {
   const caught = Math.round(week.caught / 100);
   for (let k = 0; k < total; k++) bars.push({
     x: colX(i) + (k % 4 - 1.5) * BLOCK, y: (Math.floor(k / 4) + 0.5) * BLOCK, z: 0,
-    w: BLOCK * 0.92, h: BLOCK * 0.92, c: new THREE.Color(k < caught ? '#5e81ac' : '#fbfcfe'),
+    w: BLOCK * 0.92, h: BLOCK * 0.92, c: new THREE.Color(k < caught ? GREEN : caught === 0 && total > 50 ? RED : '#fbfcfe'),
   });
 });
+
+// a stack of n boxes, `across` wide, with its left edge at x
+const stack = (n, x, across, size, color) => Array.from({ length: n }, (_, k) => ({
+  x: x + ((k % across) + 0.5) * size, y: (Math.floor(k / across) + 0.5) * size, z: 0, w: size * 0.92, h: size * 0.92, c: new THREE.Color(color(k)),
+}));
+// one meaning per colour: green is good, red is bad, blue and white are neither
+const BLUE = '#5e81ac', PLAIN = '#fbfcfe';
+// how long payment takes: % of items paid in each 4 weeks after ordering (Aalen-Johansen, sql/08_throughput.sql); half are paid by day 85
+const WAIT = [5, 16, 27, 22, 17, 4, 9], waitX = i => (i - 3) * 6.6;
+let paidSoFar = 0;
+const waits = WAIT.flatMap((n, i) => { const start = paidSoFar; paidSoFar += n; return stack(n, waitX(i) - 2.1, 3, 1.4, k => (start + k < 50 ? BLUE : PLAIN)); });
+// slow items by supplier, in hundreds: the top five, then the other 1,000 (reports/policy_extras.md)
+const VENDORS = [20, 15, 9, 9, 5, 56], vendorX = i => (i < 5 ? -18 + i * 6 : 15.5);
+const vendors = VENDORS.flatMap((n, i) => stack(n, vendorX(i) - (i < 5 ? 1.5 : 3.75), i < 5 ? 2 : 5, 1.5, () => (i < 5 ? RED : PLAIN)));
+// % of payments by weekday (reports/da.md): Thursday, Friday, the rest
+const DAYS = [76, 19, 5], dayX = i => (i - 1) * 14;
+const paydays = DAYS.flatMap((n, i) => stack(n, dayX(i) - 5.6, 8, 1.4, () => (i < 2 ? BLUE : PLAIN)));
+// % of model warnings that go to suppliers who are usually slow (reports/terms_alarms.md)
+const ALARMS = [79, 21], alarmX = i => (i ? 10 : -7);
+const alarms = ALARMS.flatMap((n, i) => stack(n, alarmX(i) - (i ? 2.8 : 5.6), i ? 4 : 8, 1.4, () => (i ? PLAIN : RED)));
 
 // 411 correct calls: six agents of 4x4x4 blocks and a 3x3x3 router. The 19 wrong ones drift loose.
 const AGENTS = ['tax', 'expense', 'assets', 'planning', 'advice', 'report'];
@@ -76,13 +96,14 @@ const cube = (n, node, color) => {
 ['#8fb07c', '#a3be8c', '#8fb07c', '#a3be8c', '#8fb07c', '#a3be8c'].forEach((c, i) => cube(4, i, c));
 cube(3, -1, '#3b4252');
 for (let i = 0; i < 19; i++) calls.push({
-  loose: i, w: 0.74, h: 0.74, c: new THREE.Color('#d08770'),
+  loose: i, w: 0.74, h: 0.74, c: new THREE.Color(RED),
   x: Math.sin(i * 2.4) * (4 + (i % 5) * 2), y: 10 + Math.cos(i * 2.4) * (2.8 + (i % 4)), z: 3 + (i % 3),
 });
 
 const N = Math.max(city.length, bars.length, calls.length);
+const RUNS = 4, TEAM = 6, LAST = 7;      // where the weekly runs, the AI team and the last city sit in `forms`
 const hidden = { x: 0, y: -1, z: 0, w: 0, h: 0, c: WHITE };
-const forms = [city, bars, calls, cityAbove].map(f => Array.from({ length: N }, (_, i) => f[i] ?? hidden));
+const forms = [city, waits, vendors, paydays, bars, alarms, calls, cityAbove].map(f => Array.from({ length: N }, (_, i) => f[i] ?? hidden));
 const blocks = new THREE.InstancedMesh(new RoundedBoxGeometry(1, 1, 1, 2, 0.07), new THREE.MeshLambertMaterial(), N);
 blocks.castShadow = blocks.receiveShadow = true;
 blocks.frustumCulled = false;
@@ -138,7 +159,7 @@ const rails = LINES.map((line, n) => {
 const web = new THREE.Group();
 scene.add(web);
 const linkPaint = new THREE.MeshBasicMaterial({ color: '#3b4252', transparent: true });
-const pulsePaint = new THREE.MeshBasicMaterial({ color: '#d08770', transparent: true });
+const pulsePaint = new THREE.MeshBasicMaterial({ color: '#5e81ac', transparent: true });
 const links = AGENTS.map(() => new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 6), linkPaint));
 const pulses = AGENTS.map(() => new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), pulsePaint));
 web.add(...links, ...pulses);
@@ -191,20 +212,31 @@ tileLinks.forEach(link => link.addEventListener('click', e => {
 // ---- camera views: target, box to fit, tilt (degrees), vertical shift of the picture ----
 const views = [
   { t: [0, 0, 1], w: 36, h: 25, tilt: 29, turn: -0.3, shift: 0.2, bg: '#c7dbe6' },
-  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: 0.09, shift: 0.035, bg: '#f0e0bd' },
+  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: -0.08, shift: 0.035, bg: '#f0e0bd' },
+  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: 0.09, shift: 0.035, bg: '#f7dfd0' },
+  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: -0.08, shift: 0.035, bg: '#dfdcec' },
+  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: 0.09, shift: 0.035, bg: '#cde4e2' },
+  { t: [0, 7, 0], w: 44, h: 41, tilt: 8, turn: -0.08, shift: 0.035, bg: '#f5e8b8' },
   { t: [0, 9.2, 0], w: 44, h: 41, tilt: 6, turn: -0.1, shift: 0.05, bg: '#dbe5d5' },
   { t: [1, 0, 0], w: 46, h: 56, tilt: 52, turn: 0, shift: 0.05, bg: '#c7dbe6' },
 ];
-const narrow = [{ w: 19, h: 34, shift: 0.17 }, { w: 44, h: 40, shift: 0.05 }, { w: 24, h: 54, shift: 0.06 }, { w: 42, h: 70, shift: 0 }];
+const narrow = [{ w: 19, h: 34, shift: 0.17 }, { w: 48, h: 40, shift: 0.05 }, { w: 42, h: 40, shift: 0.05 }, { w: 43, h: 40, shift: 0.05 }, { w: 44, h: 40, shift: 0.05 }, { w: 34, h: 42, shift: 0.05 }, { w: 24, h: 54, shift: 0.06 }, { w: 42, h: 70, shift: 0 }];
 const viewAt = i => ({ ...views[i], ...(phone() ? narrow[i] : null) });
 const colors = views.map(v => new THREE.Color(v.bg));
 const mix = (a, b, t) => a + (b - a) * t;
 
-// ---- where the reader is: 0 city, 1 payments, 2 agents, 3 city again ----
-const stages = [...document.querySelectorAll('.project')];
+// ---- where the reader is: 0 city, 1 to 5 the payment story, 6 agents, 7 city again ----
+const stages = [...document.querySelectorAll('.act')];
+const steps = [...document.querySelectorAll('.stepper a')];
+steps.forEach(link => link.addEventListener('click', e => {
+  e.preventDefault();
+  scrollTo({ top: document.querySelector(link.hash).offsetTop + innerHeight * 0.55, behavior: still ? 'instant' : 'smooth' });
+}));
 const pins = stages.map(el => el.querySelector('.pin .wrap'));
 const covers = [...document.querySelectorAll('.reading, .skills')];
 function progress() {
+  const now = Math.max(0, steps.findLastIndex(s => document.querySelector(s.hash).getBoundingClientRect().top < innerHeight * 0.4));
+  steps.forEach((s, i) => { if (i === now) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
   return stages.reduce((sum, el, i) => {
     const top = el.getBoundingClientRect().top / innerHeight, start = i ? 0.95 : 0.7;
     pins[i].style.opacity = clamp(1.2 - top * 5);       // words appear once they reach their place
@@ -215,20 +247,28 @@ const covered = () => covers.some(el => { const r = el.getBoundingClientRect(); 
 
 // ---- pointer: the city ripples like water ----
 const mouse = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
-const ripples = [];
+const ripples = [], poke = { x: 0, y: 0, now: 0, goal: 0 };
+const front = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
 function ripple(event, power) {
   ray.setFromCamera(new THREE.Vector2((event.clientX / innerWidth) * 2 - 1, 1 - (event.clientY / innerHeight) * 2), camera);
-  if (ray.ray.intersectPlane(ground, hit)) ripples.push({ x: hit.x, z: hit.z, at: clock, power });
+  if (shown > 0.5 && shown < LAST - 0.5) {            // the stacks stand upright, so waves run over their face
+    if (!ray.ray.intersectPlane(front, hit)) return;
+    poke.x = hit.x; poke.y = hit.y; poke.goal = 1;
+    if (power > 1) ripples.push({ x: hit.x, y: hit.y, at: clock, power, face: true });
+  } else if (ray.ray.intersectPlane(ground, hit)) ripples.push({ x: hit.x, z: hit.z, at: clock, power });
   if (ripples.length > 10) ripples.shift();
 }
 let lastRipple = 0;
 if (!still) {
   addEventListener('pointermove', e => {
     mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5;
-    if (clock - lastRipple > 0.16) { lastRipple = clock; ripple(e, 0.45); }
+    if (shown > 0.5 && shown < LAST - 0.5) ripple(e, 0.45);
+    else if (clock - lastRipple > 0.16) { lastRipple = clock; ripple(e, 0.45); }
   }, { passive: true });
   addEventListener('pointerdown', e => ripple(e, 1.5), { passive: true });
+  for (const end of ['pointerup', 'pointercancel']) addEventListener(end, e => { if (e.pointerType !== 'mouse') poke.goal = 0; }, { passive: true });
+  document.addEventListener('pointerleave', () => { poke.goal = 0; });
 }
 
 let picked = -1;
@@ -237,10 +277,14 @@ document.addEventListener('line', e => { picked = LINES.findIndex(l => l.id === 
 // ---- labels pinned to points in the scene ----
 const at = (selector, stage, point) => [...document.querySelectorAll(selector)].map((el, i) => ({ el, stage, point: () => point(i) }));
 const labels = [
-  ...at('.week', 1, i => new THREE.Vector3(colX(i), -0.9, 0)),
-  ...at('.miss', 1, () => new THREE.Vector3(colX(11) - 2 * BLOCK, phone() ? 15.3 : 12, 0)),
-  ...at('.agent', 2, i => nodes[i].clone().add(new THREE.Vector3(0, -2.7, 0))),
-  ...at('.hub', 2, () => hub.clone().add(new THREE.Vector3(0, -2.1, 0))),
+  ...at('.wait', 1, i => new THREE.Vector3(waitX(i), -0.9, 0)),
+  ...at('.vendor', 2, i => new THREE.Vector3(vendorX(i), -0.9, 0)),
+  ...at('.payday', 3, i => new THREE.Vector3(dayX(i), -0.9, 0)),
+  ...at('.alarm', 5, i => new THREE.Vector3(alarmX(i), -0.9, 0)),
+  ...at('.week', RUNS, i => new THREE.Vector3(colX(i), -0.9, 0)),
+  ...at('.miss', RUNS, () => new THREE.Vector3(colX(11) - 2 * BLOCK, phone() ? 15.3 : 12, 0)),
+  ...at('.agent', TEAM, i => nodes[i].clone().add(new THREE.Vector3(0, -2.7, 0))),
+  ...at('.hub', TEAM, () => hub.clone().add(new THREE.Vector3(0, -2.1, 0))),
 ];
 
 const dummy = new THREE.Object3D(), tint = new THREE.Color(), spot = new THREE.Vector3(), axis = new THREE.Vector3(0, 1, 0);
@@ -267,27 +311,39 @@ function locate(b) {
 }
 
 function moveBlocks(from, to, t) {
-  const cityness = from === 0 ? 1 - t : to === 3 ? t : 0;
+  const cityness = from === 0 ? 1 - t : to === LAST ? t : 0;
   for (let i = 0; i < N; i++) {
     const a = forms[from][i], b = forms[to][i];
     const k = ease(clamp(t * 1.5 - (i / N) * 0.5));       // blocks leave one after another
     locate(a); const ax = pose.x, ay = pose.y, az = pose.z;
     locate(b);
     let y = mix(ay, pose.y, k) + Math.sin(k * Math.PI) * (3 + (i % 7));
-    const w = mix(a.w, b.w, k);
+    let w = mix(a.w, b.w, k);
     let h = mix(a.h, b.h, k);
-    const x = mix(ax, pose.x, k), z = mix(az, pose.z, k) + Math.sin(k * Math.PI) * ((i % 5) - 2);
+    const x = mix(ax, pose.x, k); let z = mix(az, pose.z, k) + Math.sin(k * Math.PI) * ((i % 5) - 2);
     tint.copy(a.c).lerp(b.c, k);
     if (cityness > 0.5) {
       for (const r of ripples) {
+        if (r.face) continue;
         const d = Math.hypot(x - r.x, z - r.z), front = (clock - r.at) * 9 - d;
         if (front > 0 && front < 9) y += Math.sin(front * 1.4) * Math.exp(-front * 0.45 - d * 0.13) * r.power;
       }
       const line = (from === 0 ? a : b).line;
       if (highlight > 0.01 && line !== picked) { tint.lerp(faded, highlight * 0.85); h *= 1 - highlight * 0.75; y -= (b.h * highlight * 0.75) / 2; }
     }
+    let lift = 0;
+    if (cityness < 0.1 && w > 0.1) {
+      const gap = (x - poke.x) ** 2 + (y - poke.y) ** 2;
+      lift = Math.exp(-gap / 7) * poke.now;
+      for (const r of ripples) {
+        if (!r.face) continue;
+        const d = Math.hypot(x - r.x, y - r.y), run = (clock - r.at) * 16 - d;
+        if (run > 0 && run < 9) lift += Math.sin(run * 0.9) * Math.exp(-run * 0.4 - d * 0.06) * r.power;
+      }
+      z += lift * 2.6; w *= 1 + lift * 0.1; h *= 1 + lift * 0.1;
+    }
     dummy.position.set(x, y, z);
-    dummy.rotation.set(Math.sin(k * Math.PI) * (i % 3), Math.sin(k * Math.PI) * 2, 0);
+    dummy.rotation.set(Math.sin(k * Math.PI) * (i % 3) - lift * 0.25, Math.sin(k * Math.PI) * 2 + lift * 0.35, 0);
     dummy.scale.set(w || 1e-4, h || 1e-4, w || 1e-4);
     dummy.updateMatrix();
     blocks.setMatrixAt(i, dummy.matrix);
@@ -316,8 +372,9 @@ function frame(now) {
   pace(dt);
   if (!still) clock += dt;
   shown = still ? Math.round(goal) : mix(shown, goal, 1 - Math.exp(-dt * 7));
-  const from = Math.min(2, Math.floor(shown)), t = shown - from, e = ease(t);
-  highlight = mix(highlight, picked >= 0 && shown > 2.6 ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 6));
+  const from = Math.min(LAST - 1, Math.floor(shown)), t = shown - from, e = ease(t);
+  poke.now = mix(poke.now, poke.goal, 1 - Math.exp(-dt * 8));
+  highlight = mix(highlight, picked >= 0 && shown > LAST - 0.4 ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 6));
 
   const cityness = moveBlocks(from, from + 1, t);
   const townShow = clamp(cityness * 2 - 1);
@@ -333,7 +390,7 @@ function frame(now) {
       train.rotation.y = -Math.atan2(spot.z, spot.x);
     });
   });
-  const webShow = clamp(1 - Math.abs(shown - 2) * 4);
+  const webShow = clamp(1 - Math.abs(shown - TEAM) * 4);
   web.visible = webShow > 0.01;
   linkPaint.opacity = webShow * 0.55; pulsePaint.opacity = webShow;
   pulses.forEach((p, i) => p.position.lerpVectors(hub, nodes[i], (clock * 0.45 + i * 0.37) % 1));
