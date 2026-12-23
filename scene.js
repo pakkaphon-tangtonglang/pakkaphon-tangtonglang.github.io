@@ -18,9 +18,9 @@ renderer.shadowMap.enabled = true;
 document.documentElement.classList.add('has3d');
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 1, 400);
-scene.add(camera, new THREE.HemisphereLight('#ffffff', '#d5e6f2', 2.5));
-const sun = new THREE.DirectionalLight('#fff4e0', 2.3);
+const camera = new THREE.PerspectiveCamera(32, 1, 6, 260);
+scene.add(camera, new THREE.HemisphereLight('#ffffff', '#dfe6ee', 2.6));
+const sun = new THREE.DirectionalLight('#fff6e8', 1.9);
 sun.position.set(-26, 44, 20);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -28,17 +28,18 @@ Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, n
 sun.shadow.bias = -0.0006;
 sun.shadow.normalBias = 0.05;
 scene.add(sun);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ color: '#0b3a66', opacity: 0.2 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ color: '#4c566a', opacity: 0.22, depthWrite: false }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
+floor.renderOrder = -1;          // always over the river, never fighting it for depth
 scene.add(floor);
 
 // ---- the four arrangements: x, y, z, width, height, colour ----
-const WHITE = new THREE.Color('#ffffff');
+const WHITE = new THREE.Color('#fbfcfe');
 const lineColor = LINES.map(l => new THREE.Color(l.color));
 const city = CITY.map(([x, z, price, line]) => {
   const h = price * 0.017;
-  return { x, y: h / 2, z, w: 0.5, h, c: line < 0 ? WHITE : lineColor[line].clone().lerp(WHITE, 0.2), line };
+  return { x, y: h / 2, z, w: 0.5, h, c: line < 0 ? WHITE : lineColor[line].clone().lerp(WHITE, 0.06), line };
 }).sort((a, b) => a.x - b.x);
 
 // seen from above in the last view, the same city needs taller blocks
@@ -53,7 +54,7 @@ weeks.forEach((week, i) => {
   const caught = Math.round(week.caught / 100);
   for (let k = 0; k < total; k++) bars.push({
     x: colX(i) + (k % 4 - 1.5) * BLOCK, y: (Math.floor(k / 4) + 0.5) * BLOCK, z: 0,
-    w: BLOCK * 0.92, h: BLOCK * 0.92, c: new THREE.Color(k < caught ? '#1b5fd0' : '#ffffff'),
+    w: BLOCK * 0.92, h: BLOCK * 0.92, c: new THREE.Color(k < caught ? '#5e81ac' : '#fbfcfe'),
   });
 });
 
@@ -72,10 +73,10 @@ const cube = (n, node, color) => {
     w: 0.74, h: 0.74, c: new THREE.Color(color),
   });
 };
-['#0f8f6c', '#17a57e', '#0f8f6c', '#17a57e', '#0f8f6c', '#17a57e'].forEach((c, i) => cube(4, i, c));
-cube(3, -1, '#0d2b45');
+['#8fb07c', '#a3be8c', '#8fb07c', '#a3be8c', '#8fb07c', '#a3be8c'].forEach((c, i) => cube(4, i, c));
+cube(3, -1, '#3b4252');
 for (let i = 0; i < 19; i++) calls.push({
-  loose: i, w: 0.74, h: 0.74, c: new THREE.Color('#ff5a1f'),
+  loose: i, w: 0.74, h: 0.74, c: new THREE.Color('#d08770'),
   x: Math.sin(i * 2.4) * (4 + (i % 5) * 2), y: 10 + Math.cos(i * 2.4) * (2.8 + (i % 4)), z: 3 + (i % 3),
 });
 
@@ -103,25 +104,28 @@ for (let i = 0; i <= STEPS; i++) {
 const water = new THREE.BufferGeometry();
 water.setAttribute('position', new THREE.Float32BufferAttribute(bank, 3));
 water.setIndex(index);
-const riverPaint = new THREE.MeshBasicMaterial({ color: '#1f7ae0', transparent: true, side: THREE.DoubleSide });
+const riverPaint = new THREE.MeshBasicMaterial({ color: '#9db8d2', transparent: true, depthWrite: false, side: THREE.DoubleSide });
 fades.push(riverPaint);
-town.add(new THREE.Mesh(water, riverPaint));
+const stream = new THREE.Mesh(water, riverPaint);
+stream.renderOrder = -2;
+town.add(stream);
 
-const trainShape = new RoundedBoxGeometry(1.5, 0.5, 0.42, 2, 0.14);
-const rails = LINES.map(line => {
+const trainShape = new RoundedBoxGeometry(1.05, 0.34, 0.3, 2, 0.1);
+const rails = LINES.map((line, n) => {
+  const y = 0.14 + n * 0.012;       // lines that share a track sit at slightly different heights
   const paint = flat(line.color);
   const trains = [];
   line.runs.forEach(run => {
     const path = new THREE.CurvePath();
     for (let i = 1; i < run.length; i++) {
-      const a = new THREE.Vector3(run[i - 1][0], 0.55, run[i - 1][1]), b = new THREE.Vector3(run[i][0], 0.55, run[i][1]);
+      const a = new THREE.Vector3(run[i - 1][0], y, run[i - 1][1]), b = new THREE.Vector3(run[i][0], y, run[i][1]);
       if (a.distanceTo(b) > 0.01) path.add(new THREE.LineCurve3(a, b));
     }
     const length = path.getLength();
     if (!length) return;
-    town.add(new THREE.Mesh(new THREE.TubeGeometry(path, Math.ceil(length * 3), 0.13, 6), paint));
+    town.add(new THREE.Mesh(new THREE.TubeGeometry(path, Math.ceil(length * 3), 0.1, 6), paint));
     if (length > 5) for (let k = 0; k < Math.ceil(length / 16); k++) {
-      const train = new THREE.Mesh(trainShape, flat('#ffffff'));
+      const train = new THREE.Mesh(trainShape, flat('#fbfcfe'));
       train.castShadow = true;
       town.add(train);
       trains.push({ train, path, length, at: k * 16 });
@@ -133,8 +137,8 @@ const rails = LINES.map(line => {
 // ---- links between the router and its agents ----
 const web = new THREE.Group();
 scene.add(web);
-const linkPaint = new THREE.MeshBasicMaterial({ color: '#0d2b45', transparent: true });
-const pulsePaint = new THREE.MeshBasicMaterial({ color: '#ff5a1f', transparent: true });
+const linkPaint = new THREE.MeshBasicMaterial({ color: '#3b4252', transparent: true });
+const pulsePaint = new THREE.MeshBasicMaterial({ color: '#d08770', transparent: true });
 const links = AGENTS.map(() => new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 6), linkPaint));
 const pulses = AGENTS.map(() => new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), pulsePaint));
 web.add(...links, ...pulses);
@@ -162,9 +166,9 @@ function icon(bg, draw) {
   return map;
 }
 const art = [
-  ['#1b5fd0', g => { [[58, 90], [104, 60], [150, 120], [196, 30]].forEach(([x, h], i) => { g.fillStyle = i === 3 ? '#ffc93c' : '#fff'; const t = i === 3 ? 140 : h; g.beginPath(); g.roundRect(x - 16, 196 - t, 32, t, 8); g.fill(); }); }],
-  ['#0f9d58', g => { g.beginPath(); g.roundRect(44, 58, 168, 112, 34); g.fill(); g.beginPath(); g.moveTo(84, 160); g.lineTo(80, 208); g.lineTo(128, 166); g.fill(); g.fillStyle = '#0f9d58'; [92, 128, 164].forEach(x => { g.beginPath(); g.arc(x, 114, 11, 0, 7); g.fill(); }); }],
-  ['#ff5a1f', g => { g.beginPath(); g.roundRect(62, 92, 56, 116, 8); g.roundRect(130, 48, 64, 160, 8); g.fill(); g.fillStyle = '#ff5a1f'; for (let y = 68; y < 190; y += 30) [146, 168].forEach(x => g.fillRect(x, y, 12, 14)); for (let y = 110; y < 190; y += 30) [74, 95].forEach(x => g.fillRect(x, y, 11, 14)); }],
+  ['#5e81ac', g => { [[58, 90], [104, 60], [150, 120], [196, 30]].forEach(([x, h], i) => { g.fillStyle = i === 3 ? '#ebcb8b' : '#fff'; const t = i === 3 ? 140 : h; g.beginPath(); g.roundRect(x - 16, 196 - t, 32, t, 8); g.fill(); }); }],
+  ['#7f9f6b', g => { g.beginPath(); g.roundRect(44, 58, 168, 112, 34); g.fill(); g.beginPath(); g.moveTo(84, 160); g.lineTo(80, 208); g.lineTo(128, 166); g.fill(); g.fillStyle = '#7f9f6b'; [92, 128, 164].forEach(x => { g.beginPath(); g.arc(x, 114, 11, 0, 7); g.fill(); }); }],
+  ['#d08770', g => { g.beginPath(); g.roundRect(62, 92, 56, 116, 8); g.roundRect(130, 48, 64, 160, 8); g.fill(); g.fillStyle = '#d08770'; for (let y = 68; y < 190; y += 30) [146, 168].forEach(x => g.fillRect(x, y, 12, 14)); for (let y = 110; y < 190; y += 30) [74, 95].forEach(x => g.fillRect(x, y, 11, 14)); }],
 ];
 const tiles = art.map(([bg, draw]) => {
   const side = new THREE.MeshLambertMaterial({ color: bg });
@@ -181,15 +185,15 @@ const tileLinks = [...document.querySelectorAll('.tile')];
 tileLinks.forEach(link => link.addEventListener('click', e => {
   e.preventDefault();
   const stage = document.querySelector(link.hash);
-  scrollTo({ top: stage.offsetTop + stage.offsetHeight - innerHeight, behavior: still ? 'instant' : 'smooth' });
+  scrollTo({ top: stage.offsetTop + innerHeight * 0.8, behavior: still ? 'instant' : 'smooth' });
 }));
 
 // ---- camera views: target, box to fit, tilt (degrees), vertical shift of the picture ----
 const views = [
-  { t: [0, 0, 1], w: 36, h: 25, tilt: 29, turn: -0.3, shift: 0.2, bg: '#6fd0fa' },
-  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: 0.09, shift: 0.035, bg: '#ffd34d' },
-  { t: [0, 9.2, 0], w: 44, h: 41, tilt: 6, turn: -0.1, shift: 0.03, bg: '#d5f2e3' },
-  { t: [1, 0, 0], w: 46, h: 56, tilt: 52, turn: 0, shift: 0.05, bg: '#6fd0fa' },
+  { t: [0, 0, 1], w: 36, h: 25, tilt: 29, turn: -0.3, shift: 0.2, bg: '#c7dbe6' },
+  { t: [0, 7.5, 0], w: 52, h: 41, tilt: 8, turn: 0.09, shift: 0.035, bg: '#f0e0bd' },
+  { t: [0, 9.2, 0], w: 44, h: 41, tilt: 6, turn: -0.1, shift: 0.05, bg: '#dbe5d5' },
+  { t: [1, 0, 0], w: 46, h: 56, tilt: 52, turn: 0, shift: 0.05, bg: '#c7dbe6' },
 ];
 const narrow = [{ w: 19, h: 34, shift: 0.17 }, { w: 44, h: 40, shift: 0.05 }, { w: 24, h: 54, shift: 0.06 }, { w: 42, h: 70, shift: 0 }];
 const viewAt = i => ({ ...views[i], ...(phone() ? narrow[i] : null) });
@@ -197,14 +201,17 @@ const colors = views.map(v => new THREE.Color(v.bg));
 const mix = (a, b, t) => a + (b - a) * t;
 
 // ---- where the reader is: 0 city, 1 payments, 2 agents, 3 city again ----
-const stages = [...document.querySelectorAll('.stage')];
+const stages = [...document.querySelectorAll('.project')];
+const pins = stages.map(el => el.querySelector('.pin .wrap'));
+const covers = [...document.querySelectorAll('.reading, .skills')];
 function progress() {
-  return stages.reduce((sum, el) => {
-    const r = el.getBoundingClientRect();
-    const start = innerHeight * 0.45, end = -0.5 * (r.height - innerHeight);
-    return sum + clamp((start - r.top) / (start - end));
+  return stages.reduce((sum, el, i) => {
+    const top = el.getBoundingClientRect().top / innerHeight, start = i ? 0.95 : 0.7;
+    pins[i].style.opacity = clamp(1.2 - top * 5);       // words appear once they reach their place
+    return sum + clamp((start - top) / (start + 0.5));
   }, 0);
 }
+const covered = () => covers.some(el => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; });
 
 // ---- pointer: the city ripples like water ----
 const mouse = { x: 0, y: 0 }, lean = { x: 0, y: 0 };
@@ -238,7 +245,7 @@ const labels = [
 
 const dummy = new THREE.Object3D(), tint = new THREE.Color(), spot = new THREE.Vector3(), axis = new THREE.Vector3(0, 1, 0);
 const pose = { x: 0, y: 0, z: 0 };
-const faded = new THREE.Color('#e4f3fb');
+const faded = new THREE.Color('#eef2f6');
 let shown = progress(), clock = 0, last = performance.now(), width = 0, height = 0, highlight = 0;
 
 function resize() {
@@ -301,13 +308,13 @@ function pace(dt) {
 
 function frame(now) {
   requestAnimationFrame(frame);
-  if (document.hidden) { last = now; return; }
+  const goal = progress();
+  if (document.hidden || covered()) { last = now; shown = goal; return; }     // nothing to see: rest
   if (canvas.clientWidth !== width || canvas.clientHeight !== height) resize();
-  const dt = Math.min(0.05, (now - last) / 1000);
+  const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
   last = now;
   pace(dt);
   if (!still) clock += dt;
-  const goal = progress();
   shown = still ? Math.round(goal) : mix(shown, goal, 1 - Math.exp(-dt * 7));
   const from = Math.min(2, Math.floor(shown)), t = shown - from, e = ease(t);
   highlight = mix(highlight, picked >= 0 && shown > 2.6 ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 6));
@@ -322,7 +329,7 @@ function frame(now) {
       const loop = (clock * 1.6 + at) % (length * 2), u = clamp((loop < length ? loop : 2 * length - loop) / length);
       path.getPointAt(u, train.position);
       path.getTangentAt(u, spot);
-      train.position.y = 0.85;
+      train.position.y = 0.36;
       train.rotation.y = -Math.atan2(spot.z, spot.x);
     });
   });
@@ -342,7 +349,7 @@ function frame(now) {
   camera.lookAt(spot);
   camera.setViewOffset(width, height, 0, -mix(a.shift, b.shift, e) * height, width, height);
   tint.copy(colors[from]).lerp(colors[from + 1], e);
-  tint.lerp(WHITE, Math.sin(e * Math.PI) * 0.6);          // pass through light, not mud
+  tint.lerp(WHITE, Math.sin(e * Math.PI) * 0.35);          // pass through light, not mud
   renderer.setClearColor(tint);
 
   // tiles sit at fixed places on the screen, in front of the city
@@ -350,7 +357,7 @@ function frame(now) {
   document.querySelector('.intro').classList.toggle('away', gone > 0.7);
   const depth = 12, tall = half * depth * 2, wide = tall * camera.aspect, small = phone();
   tiles.forEach((tile, i) => {
-    tile.visible = gone < 1;
+    tile.visible = gone < 0.9;
     if (!tile.visible) return;
     const size = small ? wide * 0.19 : tall * 0.14;
     const x = small ? (i - 1) * 0.31 : (i - 1) * 0.17, y = small ? -0.33 : -0.3;
@@ -367,6 +374,7 @@ function frame(now) {
   });
 
   renderer.render(scene, camera);
+  window.sceneAt = +shown.toFixed(2);          // read by the tests
   labels.forEach(({ el, stage, point }) => {
     const show = clamp(1 - Math.abs(shown - stage) * 6);
     el.style.opacity = show;

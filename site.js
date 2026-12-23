@@ -21,8 +21,8 @@ const day = w => (isThai() ? w.day.replace(/[A-Z][a-z]+/, m => TH_MONTH[m]) : w.
 const chart = new Chart(document.getElementById('weeks'), {
   type: 'bar',
   data: { labels: [], datasets: [
-    { data: WEEKS.map(w => w.caught), backgroundColor: '#1b4f9c' },
-    { data: WEEKS.map(w => w.paid - w.caught), backgroundColor: '#b9c6d0' },
+    { data: WEEKS.map(w => w.caught), backgroundColor: '#5e81ac' },
+    { data: WEEKS.map(w => w.paid - w.caught), backgroundColor: '#cdd5e1' },
   ] },
   options: {
     maintainAspectRatio: false,
@@ -36,8 +36,8 @@ const chart = new Chart(document.getElementById('weeks'), {
       legend: { position: 'bottom', labels: { boxWidth: 14 } },
       tooltip: { callbacks: { footer: items => {
         const w = WEEKS[items[0].dataIndex];
-        return isThai() ? `จ่ายจริง ${w.paid.toLocaleString()} · โมเดลเลือก ${w.listed.toLocaleString()}`
-          : `Paid ${w.paid.toLocaleString()}, model listed ${w.listed.toLocaleString()}`;
+        return isThai() ? `จ่ายจริง ${w.paid.toLocaleString()} · ระบบเลือก ${w.listed.toLocaleString()}`
+          : `Paid ${w.paid.toLocaleString()}, system picked ${w.listed.toLocaleString()}`;
       } } },
     },
   },
@@ -58,8 +58,8 @@ function pick(chip) {
   if (!chip) { rate.innerHTML = hint; return; }
   const { name, drop, few } = chip.dataset;
   rate.textContent = isThai()
-    ? `${name}: ราคาต่อตร.ม. ลดลง ${drop}% ต่อ 1 กม.` + (few ? ` (มีแค่ ${few} ประกาศ)` : '')
-    : `${name}: price per sqm falls ${drop}% per km` + (few ? ` (only ${few} listings)` : '');
+    ? `${name}: ราคาลดลง ${drop}% ทุก 1 กม. ที่ห่างออกไป` + (few ? ` (มีแค่ ${few} ประกาศ)` : '')
+    : `${name}: prices fall ${drop}% for each km away` + (few ? ` (only ${few} listings)` : '');
 }
 chips.forEach(c => c.addEventListener('click', () => pick(c === picked ? null : c)));
 
@@ -70,8 +70,8 @@ function setLanguage(lang) {
   Chart.defaults.font.family = 'Plex, sans-serif';
   Chart.defaults.font.size = 14;
   chart.data.labels = WEEKS.map(day);
-  chart.data.datasets[0].label = isThai() ? 'โมเดลเลือกถูก' : 'Caught by the model';
-  chart.data.datasets[1].label = isThai() ? 'จ่ายจริงแต่โมเดลไม่ได้เลือก' : 'Paid but missed';
+  chart.data.datasets[0].label = isThai() ? 'ทายถูก' : 'Guessed right';
+  chart.data.datasets[1].label = isThai() ? 'จ่ายจริงแต่ไม่ได้เลือกไว้' : 'Paid but missed';
   chart.update();
   pick(picked);
 }
