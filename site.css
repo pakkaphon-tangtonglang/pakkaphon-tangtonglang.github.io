@@ -135,7 +135,7 @@ html[lang=en] .project h2{line-height:1.1}
  .project .stats dt{font-size:.88rem;line-height:1.45}
  .week:nth-child(even){display:none}
  .label{font-size:.72rem}.agent,.hub{font-size:.85rem}
- .miss{font-size:.68rem;margin-top:-1rem;padding-right:1.3rem}
+ .miss{font-size:.68rem;margin-top:-1.3rem;padding-right:1.3rem}
  .miss::after{width:.9rem;right:.2rem}
  .has3d #condos .chips{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;margin-inline:-1rem;padding:.2rem 1rem}
  .has3d #condos .facts{display:flex;flex-direction:column-reverse}
