@@ -144,6 +144,7 @@ html[lang=en] .project h2{line-height:1.1}
 /* past the opening screen the name tag would sit on the text, so it steps aside */
 .has3d:has(.intro.away) .bar .name{opacity:0;pointer-events:none}
 .stats dd,.blue,.orange{white-space:nowrap}
-/* the technical name, for readers who know it */
-.stats small,.accordion small{font-size:.82em;opacity:.85}
-.stats small{white-space:nowrap}
+/* the technical name, beside the big number or heading it belongs to */
+.stats small{font-size:.95rem;font-weight:500;opacity:.8}
+.accordion h4 small{display:block;font-size:.8rem;font-weight:400;color:var(--muted-foreground);margin-top:.15rem}
+@media(max-width:759px){.stats small{display:block;font-size:.66rem}}
