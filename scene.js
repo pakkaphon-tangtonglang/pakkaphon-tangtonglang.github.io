@@ -282,7 +282,7 @@ const labels = [
   ...at('.payday', 3, i => new THREE.Vector3(dayX(i), -0.9, 0)),
   ...at('.alarm', 5, i => new THREE.Vector3(alarmX(i), -0.9, 0)),
   ...at('.week', RUNS, i => new THREE.Vector3(colX(i), -0.9, 0)),
-  ...at('.miss', RUNS, () => new THREE.Vector3(colX(11) - 2 * BLOCK, phone() ? 15.3 : 12, 0)),
+  ...at('.miss', RUNS, () => new THREE.Vector3(colX(11) - 2 * BLOCK, document.querySelector('#labels.dense') ? 15.3 : 12, 0)),
   ...at('.agent', TEAM, i => nodes[i].clone().add(new THREE.Vector3(0, -2.7, 0))),
   ...at('.hub', TEAM, () => hub.clone().add(new THREE.Vector3(0, -2.1, 0))),
 ];
@@ -296,8 +296,59 @@ function resize() {
   width = canvas.clientWidth; height = canvas.clientHeight;
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
+  fits.length = 0;
   placeLinks();
 }
+
+// ---- keep the stacks between the words above and below them, whatever the screen, language or font ----
+const lens = new THREE.PerspectiveCamera(), fits = [];
+const reach = v => { const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max(v.h / 2 / half, v.w / 2 / (half * camera.aspect)); };
+function outline(i, v, dist) {          // the picture's edges in pixels, before any shift
+  const tilt = THREE.MathUtils.degToRad(v.tilt), box = { top: Infinity, bottom: -Infinity, left: Infinity, right: -Infinity };
+  const add = (x, y, up, down, side) => { box.top = Math.min(box.top, y - up); box.bottom = Math.max(box.bottom, y + down); box.left = Math.min(box.left, x - side); box.right = Math.max(box.right, x + side); };
+  lens.fov = camera.fov; lens.aspect = camera.aspect; lens.updateProjectionMatrix();
+  lens.position.set(v.t[0] + Math.sin(v.turn) * Math.cos(tilt) * dist, v.t[1] + Math.sin(tilt) * dist, v.t[2] + Math.cos(v.turn) * Math.cos(tilt) * dist);
+  lens.lookAt(v.t[0], v.t[1], v.t[2]); lens.updateMatrixWorld();
+  const flat = p => { p.project(lens); return [(p.x / 2 + 0.5) * width, (0.5 - p.y / 2) * height]; };
+  const size = (height / 2) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist);      // pixels in one unit
+  for (const b of forms[i]) {
+    if (b.w < 0.1 || b.loose !== undefined) continue;
+    locate(b);
+    const [x, y] = flat(new THREE.Vector3(pose.x, pose.y, pose.z)), r = (b.h / 2) * size;
+    add(x, y, r, r, (b.w / 2) * size);
+  }
+  for (const l of labels) if (l.stage === i && l.el.offsetWidth) {
+    const [x, y] = flat(l.point()), miss = l.el.classList.contains('miss');
+    add(x, y, miss ? 18 : 0, miss ? 0 : l.el.offsetHeight, miss ? 0 : l.el.offsetWidth / 2);
+  }
+  return box;
+}
+function fitted(i) {
+  const v = viewAt(i);
+  if (i === 0 || i === LAST) return { ...v, dist: reach(v) };
+  if (fits[i]) return fits[i];
+  const pin = stages[i - 1].querySelector('.pin'), top0 = pin.getBoundingClientRect().top;
+  const top = pin.querySelector('header').getBoundingClientRect().bottom - top0 + 10, bottom = pin.querySelector('.facts').getBoundingClientRect().top - top0 - 10;
+  const holder = document.querySelector('#labels');
+  if (i === RUNS) holder.classList.remove('dense');
+  let dist = reach(v), box = outline(i, v, dist);
+  for (let n = 0; n < 8; n++) {
+    if (i === RUNS && !holder.classList.contains('dense')) {      // no room for every date: show every other one
+      const gap = (colX(1) - colX(0)) * (height / 2) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist);
+      const widest = Math.max(...labels.filter(l => l.stage === RUNS && l.el.classList.contains('week')).map(l => l.el.offsetWidth));
+      if (gap < widest + 6) { holder.classList.add('dense'); box = outline(i, v, dist); }
+    }
+    const k = Math.min(1, Math.max(0.3, (bottom - top) / (box.bottom - box.top)), (width - 8) / (box.right - box.left));
+    if (k > 0.995) break;
+    dist /= k; box = outline(i, v, dist);
+  }
+  let move = v.shift * height;
+  move = Math.max(top - box.top, Math.min(bottom - box.bottom, move));
+  (window.sceneBox ??= [])[i] = { top: box.top + move, bottom: box.bottom + move, from: top, to: bottom };      // read by the tests
+  return (fits[i] = { ...v, dist, shift: move / height });
+}
+const refit = new ResizeObserver(() => { fits.length = 0; });
+stages.forEach(el => el.querySelectorAll('header, .facts').forEach(part => refit.observe(part)));
 
 function locate(b) {
   if (b.node === undefined) {
@@ -395,11 +446,10 @@ function frame(now) {
   linkPaint.opacity = webShow * 0.55; pulsePaint.opacity = webShow;
   pulses.forEach((p, i) => p.position.lerpVectors(hub, nodes[i], (clock * 0.45 + i * 0.37) % 1));
 
-  const a = viewAt(from), b = viewAt(from + 1);
+  const a = fitted(from), b = fitted(from + 1);
   lean.x = mix(lean.x, mouse.x, 0.05); lean.y = mix(lean.y, mouse.y, 0.05);
   const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-  const reach = v => Math.max(v.h / 2 / half, v.w / 2 / (half * camera.aspect));
-  const dist = mix(reach(a), reach(b), e), tilt = THREE.MathUtils.degToRad(mix(a.tilt, b.tilt, e) + lean.y * 5);
+  const dist = mix(a.dist, b.dist, e), tilt = THREE.MathUtils.degToRad(mix(a.tilt, b.tilt, e) + lean.y * 5);
   const turn = mix(a.turn, b.turn, e) + lean.x * 0.25 + (cityness ? Math.sin(clock * 0.12) * 0.08 * cityness : 0);
   spot.set(mix(a.t[0], b.t[0], e), mix(a.t[1], b.t[1], e), mix(a.t[2], b.t[2], e));
   camera.position.set(spot.x + Math.sin(turn) * Math.cos(tilt) * dist, spot.y + Math.sin(tilt) * dist, spot.z + Math.cos(turn) * Math.cos(tilt) * dist);

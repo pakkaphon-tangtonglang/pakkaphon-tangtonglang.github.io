@@ -190,4 +190,28 @@ html:not(.has3d) .act+.act{margin-top:2.5rem}
  .compare thead td{width:29%}
  .compare td b{white-space:normal}
 }
+.dense .week:nth-child(even){display:none}
+/* short laptop screens */
+@media(min-width:760px) and (max-height:740px){
+ .has3d .pin{padding-block:4.2rem .8rem}
+ .has3d .project h2{font-size:clamp(1.55rem,2.6vw,2.1rem)}
+ .has3d .project header p{font-size:.92rem;line-height:1.55;margin-top:.2rem}
+ .has3d .project .stats{margin-top:.8rem}
+ .has3d .project .stats div{padding-top:.6rem;gap:.1rem}
+ .has3d .project .stats dd{font-size:1.6rem}
+ .has3d .project .stats dt{font-size:.9rem;line-height:1.45}
+ .has3d #condos .chips .btn{font-size:.78rem;height:1.75rem;padding-inline:.5rem}
+ .has3d #condos .chips{gap:.3rem;max-width:17rem}
+ .has3d #condos .cap{margin-top:.4rem}
+}
+/* short phones: the words give some room back to the picture */
+@media(max-width:759px) and (max-height:720px){
+ .has3d .pin{padding-block:3.7rem .4rem}
+ .has3d .project h2{font-size:1.3rem;max-width:none}
+ .has3d .project header p{font-size:.82rem;line-height:1.45;margin-top:.35rem}
+ .has3d .project .stats dd{font-size:1.05rem}
+ .has3d .project .stats dt{font-size:.78rem;line-height:1.35}
+ .has3d .project .stats div{padding:.2rem 0}
+ .has3d .project .facts .cap{font-size:.8rem;line-height:1.4;margin-top:.2rem}
+}
 @media(prefers-reduced-motion:reduce){.stepper b{transition:none}}
