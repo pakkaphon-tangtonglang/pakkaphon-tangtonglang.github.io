@@ -1,5 +1,5 @@
 // Weekly test results of the payment model (reports/payment_runs.md in the project repo).
-const WEEKS = [
+const WEEKS = window.WEEKS = [
   {"day": "17 Oct", "paid": 1018, "listed": 326, "caught": 188},
   {"day": "24 Oct", "paid": 8157, "listed": 9156, "caught": 5775},
   {"day": "31 Oct", "paid": 1620, "listed": 3311, "caught": 1113},
@@ -51,6 +51,7 @@ const chips = [...document.querySelectorAll('#lines button')];
 let picked = null;
 function pick(chip) {
   picked = chip;
+  document.dispatchEvent(new CustomEvent('line', { detail: chip?.dataset.l }));
   map.classList.toggle('sel', Boolean(chip));
   map.querySelectorAll('g.l').forEach(g => g.classList.toggle('on', g.dataset.l === chip?.dataset.l));
   chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
