@@ -36,8 +36,8 @@ const chart = new Chart(document.getElementById('weeks'), {
       legend: { position: 'bottom', labels: { boxWidth: 14 } },
       tooltip: { callbacks: { footer: items => {
         const w = WEEKS[items[0].dataIndex];
-        return isThai() ? `จ่ายจริง ${w.paid.toLocaleString()} · ระบบเลือก ${w.listed.toLocaleString()}`
-          : `Paid ${w.paid.toLocaleString()}, system picked ${w.listed.toLocaleString()}`;
+        return isThai() ? `จ่ายจริง ${w.paid.toLocaleString()} · ระบบทายไว้ ${w.listed.toLocaleString()}`
+          : `Paid ${w.paid.toLocaleString()}, system predicted ${w.listed.toLocaleString()}`;
       } } },
     },
   },
@@ -58,8 +58,8 @@ function pick(chip) {
   if (!chip) { rate.innerHTML = hint; return; }
   const { name, drop, few } = chip.dataset;
   rate.textContent = isThai()
-    ? `${name}: ราคาลดลง ${drop}% ทุก 1 กม. ที่ห่างออกไป` + (few ? ` (มีแค่ ${few} ประกาศ)` : '')
-    : `${name}: prices fall ${drop}% for each km away` + (few ? ` (only ${few} listings)` : '');
+    ? `${name}: ราคาลดลง ${drop}% ทุก 1 กม. ที่ไกลสถานีออกไป` + (few ? ` (มีแค่ ${few} ประกาศ)` : '')
+    : `${name}: prices fall ${drop}% for each km from a station` + (few ? ` (only ${few} listings)` : '');
 }
 chips.forEach(c => c.addEventListener('click', () => pick(c === picked ? null : c)));
 
@@ -70,8 +70,8 @@ function setLanguage(lang) {
   Chart.defaults.font.family = 'Plex, sans-serif';
   Chart.defaults.font.size = 14;
   chart.data.labels = WEEKS.map(day);
-  chart.data.datasets[0].label = isThai() ? 'ทายถูก' : 'Guessed right';
-  chart.data.datasets[1].label = isThai() ? 'จ่ายจริงแต่ไม่ได้เลือกไว้' : 'Paid but missed';
+  chart.data.datasets[0].label = isThai() ? 'ทายถูก' : 'Paid and predicted';
+  chart.data.datasets[1].label = isThai() ? 'จ่ายจริง แต่ระบบไม่ได้ทายไว้' : 'Paid but not predicted';
   chart.update();
   pick(picked);
 }
