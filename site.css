@@ -136,6 +136,7 @@ html[lang=en] .project h2{line-height:1.1}
  .week:nth-child(even){display:none}
  .label{font-size:.72rem}.agent,.hub{font-size:.85rem}
  .miss{font-size:.68rem;margin-top:-1.3rem;padding-right:1.3rem}
+ .miss .wide{display:none}
  .miss::after{width:.9rem;right:.2rem}
  .has3d #condos .chips{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;margin-inline:-1rem;padding:.2rem 1rem}
  .has3d #condos .facts{display:flex;flex-direction:column-reverse}
@@ -143,3 +144,6 @@ html[lang=en] .project h2{line-height:1.1}
 /* past the opening screen the name tag would sit on the text, so it steps aside */
 .has3d:has(.intro.away) .bar .name{opacity:0;pointer-events:none}
 .stats dd,.blue,.orange{white-space:nowrap}
+/* the technical name, for readers who know it */
+.stats small,.accordion small{font-size:.82em;opacity:.85}
+.stats small{white-space:nowrap}
